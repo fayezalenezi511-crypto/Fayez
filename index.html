@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محاكي الاختبارات المركزية | مدرسة حذيفة بن اليمان المتوسطة بعرعر</title>
+  <style>
+    :root {
+      --primary: #0f5c52;
+      --primary-dark: #0a423b;
+      --primary-light: #e6f4f1;
+      --accent: #1d7a8c;
+      --gold: #c89b3c;
+      --bg: #f4f7f8;
+      --card: #ffffff;
+      --text: #1b2a30;
+      --muted: #5a6d75;
+      --border: #dce5e8;
+      --success: #16803c;
+      --success-bg: #e9f7ee;
+      --danger: #c62828;
+      --danger-bg: #fdecec;
+      --shadow: 0 8px 28px rgba(15, 60, 56, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Glassmorphism Welcome Toast */
+    .glass-alert {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      width: min(92%, 560px);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 36px rgba(10, 66, 59, 0.18);
+      border-radius: 16px;
+      padding: 16px 18px 14px;
+      overflow: hidden;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .glass-alert.hide {
+      opacity: 0;
+      transform: translate(-50%, -22px);
+      pointer-events: none;
+    }
+    .glass-alert-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .glass-alert-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .glass-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .glass-alert-text strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+    .glass-alert-text p {
+      font-size: 13.5px;
+      color: #334a52;
+      margin: 0;
+    }
+    .glass-close {
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .glass-close:hover {
+      background: #dc2626;
+      color: #fff;
+      transform: scale(1.06);
+    }
+    .glass-progress {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      animation: shrinkBar 5s linear forwards;
+    }
+    @keyframes shrinkBar {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
+      color: #fff;
+      padding: 20px 18px;
+      box-shadow: 0 6px 24px rgba(10, 66, 59, 0.18);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .school-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .school-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    .school-brand h1 {
+      font-size: clamp(18px, 2.5vw, 23px);
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .school-brand p {
+      font-size: 13.5px;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+    .ien-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .ien-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 26px auto 50px;
+      padding: 0 16px;
+    }
+
+    .hero-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .hero-text h2 {
+      color: var(--primary-dark);
+      font-size: clamp(19px, 2.4vw, 24px);
+      margin-bottom: 6px;
+    }
+    .hero-text p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 680px;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Form Controls & Grids */
+    .student-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      background: #fbfdfe;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-group input:focus, .input-group select:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .grade-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .grade-btn {
+      padding: 14px 12px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .grade-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(15, 92, 82, 0.14);
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .subject-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: right;
+    }
+    .subject-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .subject-card.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .subject-icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .subject-card h3 {
+      font-size: 16.5px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .subject-card small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .model-btn {
+      padding: 13px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .model-btn.active {
+      border-color: var(--accent);
+      background: #e8f5f8;
+      color: #0b4f5c;
+    }
+    .model-btn span {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 18px rgba(15, 92, 82, 0.22);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(15, 92, 82, 0.3);
+    }
+    .btn-secondary {
+      background: #eef3f5;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: #e2ecef;
+    }
+
+    /* Exam Screen */
+    .hidden { display: none !important; }
+
+    .exam-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .exam-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .timer-box {
+      background: #fff7e6;
+      color: #9a6700;
+      border: 1px solid #f5d896;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 15px;
+      direction: ltr;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e6eef0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .q-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .q-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .q-dot.current {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+    .q-dot.answered {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .skill-tag {
+      display: inline-block;
+      background: #eef6ff;
+      color: #1d4ed8;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .question-text {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .question-text.ltr {
+      direction: ltr;
+      text-align: left;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      background: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .opt-btn.ltr {
+      direction: ltr;
+      text-align: left;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f5fbfc;
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #0e5829;
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #8b1a1a;
+    }
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #edf2f4;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 14.5px;
+      border: 1px solid transparent;
+    }
+    .feedback-box.ok {
+      background: var(--success-bg);
+      border-color: #b7e4c7;
+      color: #0f5132;
+    }
+    .feedback-box.err {
+      background: var(--danger-bg);
+      border-color: #f5c2c7;
+      color: #842029;
+    }
+
+    .exam-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* Result Screen */
+    .result-card-print {
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      background: #fff;
+      margin-bottom: 22px;
+    }
+    .result-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 14px auto;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 10px 24px rgba(15, 92, 82, 0.25);
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .stat-box {
+      background: #f7fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box small {
+      display: block;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .stat-box strong {
+      font-size: 16px;
+      color: var(--primary-dark);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .review-item.ok { border-right: 5px solid var(--success); }
+    .review-item.err { border-right: 5px solid var(--danger); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      padding: 18px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .grade-tabs { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .no-print, header, footer, .glass-alert { display: none !important; }
+      body { background: #fff; }
+      .result-card-print { border: 2px solid #000; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Glassmorphism Welcome Alert (Auto-hides in 5s) -->
+  <div id="glassAlert" class="glass-alert" role="alert">
+    <div class="glass-alert-row">
+      <div class="glass-alert-content">
+        <span class="glass-badge">تنبيه</span>
+        <div class="glass-alert-text">
+          <strong>موقع محاكي تدريبي للاختبارات المركزية</strong>
+          <p>هذا الموقع عبارة عن محاكي تدريبي لقياس المهارات والاستعداد للاختبارات المركزية وليس اختباراً رسمياً.</p>
+        </div>
+      </div>
+      <button id="closeGlassAlert" class="glass-close" aria-label="إغلاق التنبيه">&times;</button>
+    </div>
+    <div class="glass-progress"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="school-brand">
+        <div class="school-logo">🎓</div>
+        <div>
+          <h1>مدرسة حذيفة بن اليمان المتوسطة بعرعر</h1>
+          <p>محاكي الاختبارات المركزية التفاعلي — الفصل الدراسي الأول 1448 هـ</p>
+        </div>
+      </div>
+      <a class="ien-btn" href="https://ien.edu.sa" target="_blank" rel="noopener noreferrer">
+        <span>🌐</span>
+        <span>بوابة عين الإثرائية (ien.edu.sa)</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Setup Screen -->
+    <section id="setupScreen">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h2>اختبر مهاراتك، واستعن ببوابة عين الإثرائية، وتقدّم بثقة!</h2>
+          <p>اختر صفك ومادتك والنموذج المناسب، وابدأ اختباراً تدريبياً محاكياً للاختبارات المركزية في المملكة العربية السعودية مع تصحيح فوري ومراجعة تفصيلية للإجابات.</p>
+          <div class="hero-pills">
+            <span class="pill">✔ 3 صفوف متوسطة</span>
+            <span class="pill">✔ 4 مواد أساسية</span>
+            <span class="pill">✔ 4 نماذج لكل مادة</span>
+            <span class="pill">✔ بطاقة نتيجة قابلة للطباعة</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">1️⃣ بيانات الطالب ونمط الاختبار</div>
+        <div class="student-row">
+          <div class="input-group">
+            <label for="studentName">اسم الطالب (اختياري لبطاقة النتيجة)</label>
+            <input type="text" id="studentName" placeholder="مثال: عبدالله محمد العنزي" />
+          </div>
+          <div class="input-group">
+            <label for="examMode">نمط الاختبار</label>
+            <select id="examMode">
+              <option value="practice">وضع التدريب (تصحيح فوري مع التعليل بعد كل سؤال)</option>
+              <option value="central">وضع المحاكاة المركزية (تصحيح نهائي بعد تسليم الاختبار)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-title">2️⃣ اختر الصف الدراسي</div>
+        <div class="grade-tabs" id="gradeTabs">
+          <button type="button" class="grade-btn active" data-grade="g1">الصف الأول المتوسط</button>
+          <button type="button" class="grade-btn" data-grade="g2">الصف الثاني المتوسط</button>
+          <button type="button" class="grade-btn" data-grade="g3">الصف الثالث المتوسط</button>
+        </div>
+
+        <div class="section-title">3️⃣ اختر المادة الدراسية</div>
+        <div class="subjects-grid" id="subjectsGrid">
+          <button type="button" class="subject-card active" data-subject="ar">
+            <span class="subject-icon">📖</span>
+            <h3>اللغة العربية (لغتي الخالدة)</h3>
+            <small>الفهم القرائي، الوظيفة النحوية، الإملاء</small>
+          </button>
+          <button type="button" class="subject-card" data-subject="math">
+            <span class="subject-icon">📐</span>
+            <h3>الرياضيات</h3>
+            <small>الجبر، المعادلات، الهندسة، الأعداد</small>
+          </button>
+          <button type="button" class="subject-card" data-subject="sci">
+            <span class="subject-icon">🔬</span>
+            <h3>العلوم</h3>
+            <small>الفيزياء، الكيمياء، علوم الأرض</small>
+          </button>
+          <button type="button" class="subject-card" data-subject="en">
+            <span class="subject-icon">🌍</span>
+            <h3>اللغة الإنجليزية (Super Goal)</h3>
+            <small>Grammar, Vocabulary, Communication</small>
+          </button>
+        </div>
+
+        <div class="section-title">4️⃣ اختر النموذج المركزي</div>
+        <div class="models-grid" id="modelsGrid">
+          <button type="button" class="model-btn active" data-model="m1">نموذج مركزي (1)<span>4 أسئلة محكمة</span></button>
+          <button type="button" class="model-btn" data-model="m2">نموذج مركزي (2)<span>4 أسئلة محكمة</span></button>
+          <button type="button" class="model-btn" data-model="m3">نموذج مركزي (3)<span>4 أسئلة محكمة</span></button>
+          <button type="button" class="model-btn" data-model="all">اختبار مركزي شامل<span>10 أسئلة عشوائية</span></button>
+        </div>
+
+        <div style="text-align: center; margin-top: 8px;">
+          <button type="button" id="startExamBtn" class="btn-primary">🚀 ابدأ الاختبار الآن</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Screen -->
+    <section id="examScreen" class="card hidden">
+      <div class="exam-topbar">
+        <div class="exam-meta">
+          <span class="pill" id="metaGrade"></span>
+          <span class="pill" id="metaSubject"></span>
+          <span class="pill" id="metaModel"></span>
+        </div>
+        <div class="timer-box" id="timerDisplay">00:00</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="q-nav" id="qNav"></div>
+
+      <div>
+        <span class="skill-tag" id="skillTag"></span>
+        <div class="question-text" id="questionText"></div>
+        <div class="options-list" id="optionsList"></div>
+        <div id="feedbackBox" class="feedback-box hidden"></div>
+      </div>
+
+      <div class="exam-actions">
+        <button type="button" id="prevBtn" class="btn-secondary">السابق</button>
+        <div style="display:flex; gap:10px;">
+          <button type="button" id="nextBtn" class="btn-primary">التالي</button>
+          <button type="button" id="finishBtn" class="btn-primary hidden">✅ إنهاء وتسليم الاختبار</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="resultScreen" class="hidden">
+      <div class="result-card-print">
+        <div class="result-header">
+          <p style="font-weight:800; color:var(--primary-dark); font-size:17px;">مدرسة حذيفة بن اليمان المتوسطة بعرعر</p>
+          <p style="color:var(--muted); font-size:14px;">بطاقة نتيجة محاكي الاختبارات المركزية — الفصل الدراسي الأول 1448 هـ</p>
+          <div class="score-circle" id="scorePercent">0%</div>
+          <h2 id="masteryLevel" style="color:var(--primary-dark);"></h2>
+        </div>
+
+        <div class="result-grid">
+          <div class="stat-box"><small>اسم الطالب</small><strong id="resStudent">—</strong></div>
+          <div class="stat-box"><small>الصف الدراسي</small><strong id="resGrade">—</strong></div>
+          <div class="stat-box"><small>المادة</small><strong id="resSubject">—</strong></div>
+          <div class="stat-box"><small>النموذج</small><strong id="resModel">—</strong></div>
+          <div class="stat-box"><small>الدرجة</small><strong id="resScore">—</strong></div>
+          <div class="stat-box"><small>الزمن المستغرق</small><strong id="resTime">—</strong></div>
+        </div>
+      </div>
+
+      <div class="card no-print" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button type="button" onclick="window.print()" class="btn-primary">🖨️ طباعة بطاقة النتيجة</button>
+        <button type="button" id="retryBtn" class="btn-secondary">🔄 إعادة نفس النموذج</button>
+        <button type="button" id="homeBtn" class="btn-secondary">🏠 اختيار مادة أو نموذج آخر</button>
+        <a href="https://ien.edu.sa" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="text-decoration:none;">📚 المراجعة عبر بوابة عين</a>
+      </div>
+
+      <div class="card no-print">
+        <div class="section-title">📋 مراجعة الإجابات والتعليل</div>
+        <div class="filter-row">
+          <button type="button" class="btn-secondary filter-btn" data-filter="all">الكل</button>
+          <button type="button" class="btn-secondary filter-btn" data-filter="correct">الصحيحة فقط</button>
+          <button type="button" class="btn-secondary filter-btn" data-filter="wrong">الخاطئة فقط</button>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    مدرسة حذيفة بن اليمان المتوسطة بعرعر &bull; منصة محاكي الاختبارات المركزية للفصل الدراسي الأول 1448 هـ &bull; للاستزادة والمراجعة: <a href="https://ien.edu.sa" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">بوابة عين الإثرائية</a>
+  </footer>
+
+  <script>
+    const QUESTIONS_DB = {"g1": {"ar": {"m1": [{"q": "ما نوع الكلمة التي تحتها خط في جملة: (قرأَ الطالبُ الكتابَ المفيدَ) — كلمة «قرأَ»؟", "opts": ["فعل ماضٍ", "فعل مضارع", "اسم فاعل", "حرف جر"], "ans": 0, "exp": "«قرأَ» يدل على حدث وقع في الزمن الماضي، لذا فهو فعل ماضٍ مبني على الفتح.", "skill": "تمييز أقسام الكلمة"}, {"q": "أي الكلمات الآتية تُعد معرفة لأنها عَلَم؟", "opts": ["مدرسة", "عرعر", "كتاب", "طالب"], "ans": 1, "exp": "«عرعر» اسم مدينة معروفة، لذا فهو اسم عَلَم (من أنواع المعارف).", "skill": "المعرفة والنكرة"}, {"q": "ما علامة رفع المبتدأ في جملة: (المعلمونَ مخلصونَ)؟", "opts": ["الضمة", "الألف", "الواو", "ثبوت النون"], "ans": 2, "exp": "«المعلمون» جمع مذكر سالم، وعلامة رفعه الواو نيابة عن الضمة.", "skill": "المبتدأ والخبر"}, {"q": "الهمزة في كلمة (استغفار) هي همزة:", "opts": ["قطع", "وصل", "متوسطة", "متطرفة"], "ans": 1, "exp": "مصدر الفعل السداسي (استغفر → استغفار) همزته همزة وصل.", "skill": "همزة الوصل والقطع"}], "m2": [{"q": "في جملة (الطالبانِ مجتهدانِ)، ما إعراب كلمة «مجتهدانِ»؟", "opts": ["خبر مرفوع وعلامة رفعه الألف", "فاعل مرفوع بالضمة", "مبتدأ مرفوع بالألف", "مفعول به منصوب بالياء"], "ans": 0, "exp": "«مجتهدان» خبر للمبتدأ، وهو مثنى فيُرفع وعلامة رفعه الألف.", "skill": "المبتدأ والخبر"}, {"q": "ما نوع الهمزة في كلمة (أكرمَ)؟", "opts": ["همزة وصل", "همزة قطع", "همزة ممدودة", "لا توجد همزة"], "ans": 1, "exp": "«أكرمَ» فعل ماضٍ رباعي، وماضي الرباعي همزته همزة قطع.", "skill": "همزة الوصل والقطع"}, {"q": "ما الضمير المنفصل الدال على الغائبين (جمع الذكور)؟", "opts": ["أنتُم", "نحنُ", "هُم", "هُنَّ"], "ans": 2, "exp": "«هُم» ضمير رفع منفصل يدل على جماعة الذكور الغائبين.", "skill": "الضمائر"}, {"q": "أي الجمل الآتية جملة اسمية صحيحة؟", "opts": ["يكتبُ خالدٌ الدرسَ", "السماءُ صافيةٌ", "اذهبْ إلى المسجدِ", "حضرَ الضيوفُ مبكراً"], "ans": 1, "exp": "الجملة الاسمية تبدأ باسم (السماءُ) وتتكون من مبتدأ وخبر.", "skill": "الجملة الاسمية"}], "m3": [{"q": "قال تعالى: ﴿إِنَّ اللَّهَ غَفُورٌ رَّحِيمٌ﴾. ما نوع الجملة قبل دخول (إنَّ)؟", "opts": ["جملة فعلية", "جملة اسمية", "شبه جملة", "جملة شرطية"], "ans": 1, "exp": "الحروف الناسخة (إنّ وأخواتها) تدخل على الجملة الاسمية فقط.", "skill": "الحروف الناسخة"}, {"q": "اسم الإشارة المناسب للمفرد المؤنث القريب هو:", "opts": ["هذا", "هذه", "هذان", "تلك"], "ans": 1, "exp": "«هذه» اسم إشارة للمفردة المؤنثة القريبة، بينما «تلك» للبعيدة.", "skill": "أسماء الإشارة"}, {"q": "تُكتب التاء مفتوحة في آخر كلمة:", "opts": ["مدرسة", "مكتبة", "طالبات", "حديقة"], "ans": 2, "exp": "«طالبات» جمع مؤنث سالم، وتُكتب التاء في آخره مفتوحة دائماً.", "skill": "التاء المفتوحة والمربوطة"}, {"q": "معنى كلمة (الإيثار) في نصوص القيم الإسلامية هو:", "opts": ["حب النفس", "تفضيل الغير على النفس", "التكاسل عن العمل", "الاعتذار عند الخطأ"], "ans": 1, "exp": "الإيثار هو تقديم حاجة الآخرين وتفضيلهم على النفس مع الحاجة.", "skill": "الفهم القرائي"}]}, "math": {"m1": [{"q": "ما قيمة العبارة: 3 + 4 × 5 ؟", "opts": ["35", "23", "19", "27"], "ans": 1, "exp": "حسب ترتيب العمليات نضرب أولاً: 4 × 5 = 20، ثم نجمع: 3 + 20 = 23.", "skill": "ترتيب العمليات"}, {"q": "ما قيمة س في المعادلة: س + 7 = 15 ؟", "opts": ["6", "7", "8", "22"], "ans": 2, "exp": "نطرح 7 من الطرفين: س = 15 - 7 = 8.", "skill": "حل معادلات الجمع"}, {"q": "ما ناتج: (-8) + 5 ؟", "opts": ["-13", "3", "-3", "13"], "ans": 2, "exp": "نطرح القيمتين المطلقتين (8 - 5 = 3) ونأخذ إشارة العدد الأكبر (السالب) فالناتج -3.", "skill": "جمع الأعداد الصحيحة"}, {"q": "أي مما يأتي يمثل القيمة المطلقة |-12| ؟", "opts": ["-12", "12", "0", "1/12"], "ans": 1, "exp": "القيمة المطلقة هي المسافة عن الصفر على خط الأعداد وتكون دائماً غير سالبة، إذن |-12| = 12.", "skill": "القيمة المطلقة"}], "m2": [{"q": "احسب قيمة القوة: 2⁴ (اثنان أس أربعة):", "opts": ["8", "12", "16", "6"], "ans": 2, "exp": "2⁴ = 2 × 2 × 2 × 2 = 16.", "skill": "القوى والأسس"}, {"q": "ما ناتج: (-6) × (-4) ؟", "opts": ["-24", "24", "-10", "10"], "ans": 1, "exp": "حاصل ضرب عددين سالبين يكون عدداً موجباً: (-6) × (-4) = +24.", "skill": "ضرب الأعداد الصحيحة"}, {"q": "إذا كانت 3ص = 27، فما قيمة ص؟", "opts": ["6", "8", "9", "24"], "ans": 2, "exp": "بقسمة الطرفين على 3 نجد أن ص = 27 ÷ 3 = 9.", "skill": "حل معادلات الضرب"}, {"q": "في المستوى الإحداثي، تقع النقطة (-3 ، 4) في الربع:", "opts": ["الأول", "الثاني", "الثالث", "الرابع"], "ans": 1, "exp": "الإحداثي السيني سالب والصادي موجب، وهذا يقع في الربع الثاني.", "skill": "المستوى الإحداثي"}], "m3": [{"q": "ما محيط مستطيل طوله 9 سم وعرضه 4 سم؟", "opts": ["13 سم", "26 سم", "36 سم", "18 سم"], "ans": 1, "exp": "محيط المستطيل = 2 × (الطول + العرض) = 2 × (9 + 4) = 26 سم.", "skill": "المحيط والمساحة"}, {"q": "ما ناتج: 10 - (-4) ؟", "opts": ["6", "-6", "14", "-14"], "ans": 2, "exp": "طرح عدد سالب يكافئ جمع نظيره الموجب: 10 + 4 = 14.", "skill": "طرح الأعداد الصحيحة"}, {"q": "الخاصية المستخدمة في: 5 × (2 + 3) = 5×2 + 5×3 هي خاصية:", "opts": ["الإبدال", "التجميع", "التوزيع", "العنصر المحايد"], "ans": 2, "exp": "توزيع الضرب على الجمع تُسمى خاصية التوزيع.", "skill": "خصائص العمليات"}, {"q": "حل المعادلة: 2س + 1 = 11 هو:", "opts": ["س = 4", "س = 5", "س = 6", "س = 10"], "ans": 1, "exp": "نطرح 1: 2س = 10، ثم نقسم على 2: س = 5.", "skill": "معادلات ذات خطوتين"}]}, "sci": {"m1": [{"q": "ما الخطوة الأولى عادةً في الطريقة العلمية لحل المشكلات؟", "opts": ["تحليل البيانات", "تحديد المشكلة والملاحظة", "استخلاص النتائج", "التواصل مع الآخرين"], "ans": 1, "exp": "تبدأ الطريقة العلمية بالملاحظة وتحديد المشكلة قبل وضع الفرضية واختبارها.", "skill": "الطريقة العلمية"}, {"q": "أي مما يأتي يُعد من وحدات قياس السرعة المتوسطة؟", "opts": ["متر (م)", "ثانية (ث)", "متر/ثانية (م/ث)", "كيلوجرام (كجم)"], "ans": 2, "exp": "السرعة = المسافة ÷ الزمن، لذلك وحدتها م/ث.", "skill": "الحركة والسرعة"}, {"q": "القوة التي تمانع حركة الأجسام عند تلامس سطوحها تُسمى:", "opts": ["الجاذبية", "الاحتكاك", "القصور الذاتي", "التسارع"], "ans": 1, "exp": "الاحتكاك قوة تنشأ بين سطحين متلامسين وتعمل عكس اتجاه الحركة.", "skill": "القوى وقوانين نيوتن"}, {"q": "التغير الذي ينتج عنه مادة جديدة بخصائص مختلفة يُسمى تغيراً:", "opts": ["فيزيائياً", "كيميائياً", "حرارياً فقط", "ميكانيكياً"], "ans": 1, "exp": "التغير الكيميائي يغيّر تركيب المادة وينتج مواد جديدة مثل صدأ الحديد.", "skill": "خصائص المادة وتغيراتها"}], "m2": [{"q": "إذا قطعت سيارة مسافة 120 كم في ساعتين، فما سرعتها المتوسطة؟", "opts": ["40 كم/س", "60 كم/س", "120 كم/س", "240 كم/س"], "ans": 1, "exp": "السرعة = المسافة ÷ الزمن = 120 ÷ 2 = 60 كم/س.", "skill": "حساب السرعة"}, {"q": "المتغير الذي يتم قياسه في التجربة العلمية يُسمى المتغير:", "opts": ["المستقل", "التابع", "الثابت", "الضابط"], "ans": 1, "exp": "المتغير التابع هو الذي يتغير تبعاً للمتغير المستقل ويتم قياسه.", "skill": "تصميم التجارب"}, {"q": "أي مما يلي يُعد مثالاً على التغير الفيزيائي؟", "opts": ["احتراق الخشب", "صدأ الحديد", "انصهار الجليد", "تعفن الفاكهة"], "ans": 2, "exp": "انصهار الجليد يغيّر حالة الماء فقط من صلب إلى سائل دون تغير تركيبه.", "skill": "التغيرات الفيزيائية"}, {"q": "القانون الذي ينص على أن لكل فعل رد فعل مساوٍ له في المقدار ومعاكس له في الاتجاه هو قانون نيوتن:", "opts": ["الأول", "الثاني", "الثالث", "الجاذبية"], "ans": 2, "exp": "هذا هو نص قانون نيوتن الثالث في الحركة.", "skill": "قوانين نيوتن"}], "m3": [{"q": "تسمى الصخور التي تتكون نتيجة تبريد الصهارة (الماجما):", "opts": ["الصخور الرسوبية", "الصخور النارية", "الصخور المتحولة", "المعادن الطينية"], "ans": 1, "exp": "الصخور النارية تتكون من تبريد وتصلب الصهارة أو اللابة.", "skill": "الصخور والمعادن"}, {"q": "وحدة قياس القوة في النظام الدولي للوحدات (SI) هي:", "opts": ["الجول", "النيوتن", "الواط", "المتر"], "ans": 1, "exp": "تُقاس القوة بوحدة النيوتن (N).", "skill": "القوة والوحدات"}, {"q": "أي العبارات تصف قانون حفظ الكتلة؟", "opts": ["الكتلة تزداد دائماً بعد التفاعل", "مجموع كتل المتفاعلات يساوي مجموع كتل النواتج", "الكتلة تختفي عند الاحتراق", "لا علاقة بين الكتلة والتفاعل"], "ans": 1, "exp": "قانون حفظ الكتلة ينص على أن المادة لا تفنى ولا تستحدث، فكتلة المتفاعلات تساوي كتلة النواتج.", "skill": "قانون حفظ الكتلة"}, {"q": "الجهاز الذي يُستخدم لقياس الكتلة هو:", "opts": ["المسطرة", "الميزان ذو الكفتين", "ساعة الإيقاف", "الثرمومتر"], "ans": 1, "exp": "الميزان يقيس الكتلة بوحدة الجرام أو الكيلوجرام.", "skill": "أدوات القياس"}]}, "en": {"m1": [{"q": "Choose the correct verb: She ___ a student in Arar.", "opts": ["am", "is", "are", "be"], "ans": 1, "exp": "With singular third-person pronouns (He / She / It), we use 'is'.", "skill": "Verb to Be"}, {"q": "What is the correct answer to: 'How are you?'", "opts": ["I'm 13 years old.", "I'm fine, thank you.", "My name is Ali.", "I live in Saudi Arabia."], "ans": 1, "exp": "'I'm fine, thank you.' is the polite response to 'How are you?'.", "skill": "Greetings & Introductions"}, {"q": "Choose the correct possessive adjective: This is Omar. ___ brother is in grade 7.", "opts": ["Her", "His", "Their", "My"], "ans": 1, "exp": "Omar is male, so we use 'His'.", "skill": "Possessive Adjectives"}, {"q": "Which day comes after Tuesday?", "opts": ["Monday", "Wednesday", "Thursday", "Friday"], "ans": 1, "exp": "The order of days is Monday, Tuesday, Wednesday, Thursday.", "skill": "Days of the Week"}], "m2": [{"q": "Choose the correct article: I have ___ apple in my bag.", "opts": ["a", "an", "the", "no article"], "ans": 1, "exp": "We use 'an' before singular countable nouns starting with a vowel sound (apple).", "skill": "Articles (a/an)"}, {"q": "Complete the question: ___ is your English teacher?", "opts": ["What", "Who", "Where", "When"], "ans": 1, "exp": "'Who' is used to ask about people.", "skill": "Wh- Questions"}, {"q": "Choose the plural form of 'box':", "opts": ["boxs", "boxes", "boxies", "box"], "ans": 1, "exp": "Nouns ending in -x take -es in the plural: boxes.", "skill": "Plural Nouns"}, {"q": "They ___ from Riyadh.", "opts": ["is", "am", "are", "was"], "ans": 2, "exp": "With 'They', we use 'are' in the present simple.", "skill": "Verb to Be"}], "m3": [{"q": "Choose the correct preposition: My birthday is ___ October.", "opts": ["on", "at", "in", "to"], "ans": 2, "exp": "We use 'in' with months of the year.", "skill": "Prepositions of Time"}, {"q": "What is the opposite of 'big'?", "opts": ["tall", "small", "fast", "new"], "ans": 1, "exp": "'Small' is the opposite of 'big'.", "skill": "Vocabulary"}, {"q": "Choose the correct negative sentence:", "opts": ["He not is here.", "He isn't here.", "He aren't here.", "He am not here."], "ans": 1, "exp": "The correct contraction of 'is not' is 'isn't'.", "skill": "Negative Form"}, {"q": "There ___ three books on the desk.", "opts": ["is", "are", "am", "be"], "ans": 1, "exp": "With plural nouns ('three books'), we use 'There are'.", "skill": "There is / There are"}]}}, "g2": {"ar": {"m1": [{"q": "في جملة: (كُرِّمَ المتفوقونَ في الحفلِ)، ما إعراب كلمة «المتفوقونَ»؟", "opts": ["فاعل مرفوع بالواو", "نائب فاعل مرفوع بالواو", "مفعول به منصوب", "خبر مرفوع بالواو"], "ans": 1, "exp": "الفعل «كُرِّمَ» مبني للمجهول، وما بعده «المتفوقون» نائب فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم.", "skill": "نائب الفاعل"}, {"q": "أي الأفعال الآتية يُعد من الأفعال الخمسة؟", "opts": ["يكتبُ", "يكتبونَ", "كتبوا", "اكتبْ"], "ans": 1, "exp": "الأفعال الخمسة هي كل فعل مضارع اتصلت به ألف الاثنين أو واو الجماعة أو ياء المخاطبة مثل: يكتبون.", "skill": "الأفعال الخمسة"}, {"q": "الظرف في جملة (وقفتُ أمامَ المدرسةِ) هو ظرف:", "opts": ["زمان", "مكان", "حال", "شرط"], "ans": 1, "exp": "«أمامَ» يدل على مكان وقوع الفعل، فهو ظرف مكان منصوب بالفتحة.", "skill": "المفعول فيه"}, {"q": "تُكتب الهمزة المتوسطة على الألف في كلمة (سَـأَلَ) لأنها:", "opts": ["مفتوحة وما قبلها مفتوح", "مكسورة وما قبلها مضموم", "ساكنة وما قبلها مكسور", "مضمومة وما قبلها ساكن"], "ans": 0, "exp": "الهمزة مفتوحة وما قبلها مفتوح، والحركة المناسبة للفتحة هي الألف.", "skill": "الهمزة المتوسطة"}], "m2": [{"q": "ما علامة جزم الفعل المضارع في: (لا تُهمِلْ واجبكَ)؟", "opts": ["الفتحة", "الضمة", "السكون", "حذف النون"], "ans": 2, "exp": "«تُهمِلْ» فعل مضارع صحيح الآخر مجزوم بـ (لا الناهية) وعلامة جزمه السكون.", "skill": "جزم الفعل المضارع"}, {"q": "عند بناء الفعل (شَرِبَ) للمجهول يصبح:", "opts": ["شَارِبَ", "شُرِبَ", "يَشْرَبُ", "اشْرَبْ"], "ans": 1, "exp": "يُبنى الفعل الماضي الثلاثي للمجهول بضم أوله وكسر ما قبل آخره: شُرِبَ.", "skill": "بناء الفعل للمجهول"}, {"q": "ما نوع الأسلوب في: (ما أجملَ الصدقَ!)؟", "opts": ["أسلوب نهي", "أسلوب استفهام", "أسلوب تعجب", "أسلوب نداء"], "ans": 2, "exp": "صيغة (ما أفعلَ!) تُستخدم للتعجب القياسي.", "skill": "الأساليب اللغوية"}, {"q": "أي الكلمات الآتية رُسمت همزتها المتوسطة على الياء بشكل صحيح؟", "opts": ["بِئر", "بأر", "بؤر", "بءر"], "ans": 0, "exp": "في كلمة «بِئر» الهمزة ساكنة وما قبلها مكسور، والكسرة أقوى من السكون فتُكتب على الياء.", "skill": "الهمزة المتوسطة"}], "m3": [{"q": "في جملة: (الطلابُ لم يُقصِّروا في المذاكرةِ)، علامة جزم الفعل «يُقصِّروا» هي:", "opts": ["السكون", "حذف حرف العلة", "حذف النون", "الفتحة"], "ans": 2, "exp": "«يُقصِّروا» من الأفعال الخمسة، ويُجزم وعلامة جزمه حذف النون.", "skill": "الأفعال الخمسة"}, {"q": "كلمة (مساءً) في جملة (وصل المسافرُ مساءً) تُعرب:", "opts": ["ظرف زمان منصوب", "ظرف مكان منصوب", "مفعولاً به", "فاعلاً"], "ans": 0, "exp": "«مساءً» يدل على زمن وقوع الفعل فهو مفعول فيه (ظرف زمان) منصوب.", "skill": "المفعول فيه"}, {"q": "من أدوات نصب الفعل المضارع:", "opts": ["لم", "لن", "لا الناهية", "لام الأمر"], "ans": 1, "exp": "«لن» من أدوات نصب الفعل المضارع (أن، لن، كي).", "skill": "نصب الفعل المضارع"}, {"q": "مرادف كلمة (دأبَ) في قولنا «دأبَ الطالب على الاجتهاد» هو:", "opts": ["توقفَ", "استمرَّ وواظبَ", "ترددَ", "نسيَ"], "ans": 1, "exp": "دأب على الشيء أي استمر وواظب عليه.", "skill": "الفهم القرائي"}]}, "math": {"m1": [{"q": "ما الكسر العشري المكافئ للكسر الاعتيادي 3/4 ؟", "opts": ["0.25", "0.5", "0.75", "0.34"], "ans": 2, "exp": "بقسمة 3 على 4 أو بضرب البسط والمقام في 25 نحصل على 75/100 = 0.75.", "skill": "الأعداد النسبية"}, {"q": "ما قيمة √81 (الجذر التربيعي للعدد 81)؟", "opts": ["7", "8", "9", "18"], "ans": 2, "exp": "لأن 9 × 9 = 81، فإن √81 = 9.", "skill": "الجذور التربيعية"}, {"q": "في مثلث قائم الزاوية طولا ساقيه 3 سم و 4 سم، ما طول الوتر؟", "opts": ["5 سم", "6 سم", "7 سم", "12 سم"], "ans": 0, "exp": "حسب نظرية فيثاغورس: جـ² = 3² + 4² = 9 + 16 = 25، إذن جـ = 5 سم.", "skill": "نظرية فيثاغورس"}, {"q": "ما ناتج: (2/5) × (5/6) في أبسط صورة؟", "opts": ["1/3", "10/30", "2/6", "7/11"], "ans": 0, "exp": "(2×5)/(5×6) = 10/30، وبالتبسيط بالقسمة على 10 يصبح 1/3.", "skill": "ضرب الأعداد النسبية"}], "m2": [{"q": "ما النظير الضربي للعدد 3/7 ؟", "opts": ["-3/7", "7/3", "-7/3", "1"], "ans": 1, "exp": "النظير الضربي للكسر هو مقلوبه، لأن (3/7) × (7/3) = 1.", "skill": "النظير الضربي"}, {"q": "أي الأعداد الآتية يُعد عدداً غير نسبي؟", "opts": ["0.5", "√16", "√7", "-3/4"], "ans": 2, "exp": "العدد 7 ليس مربعاً كاملاً، لذا فإن √7 عدد غير نسبي.", "skill": "الأعداد الحقيقية"}, {"q": "اكتب العدد 4500 بالصيغة العلمية:", "opts": ["45 × 10²", "4.5 × 10³", "0.45 × 10⁴", "4.5 × 10²"], "ans": 1, "exp": "في الصيغة العلمية يكون المعامل بين 1 و 10: 4.5 × 10³.", "skill": "الصيغة العلمية"}, {"q": "إذا كان معدل التغير ثابتاً بين كميتين، فإن العلاقة بينهما تكون:", "opts": ["غير خطية", "خطية", "تربيعية", "عشوائية"], "ans": 1, "exp": "العلاقة ذات معدل التغير الثابت تُمثل بيانياً بخط مستقيم (علاقة خطية).", "skill": "معدل التغير"}], "m3": [{"q": "ما ناتج: 2³ × 2² ؟", "opts": ["2⁵", "2⁶", "4⁵", "4⁶"], "ans": 0, "exp": "عند ضرب القوى ذات الأساس نفسه نجمع الأسس: 3 + 2 = 5، إذن 2⁵.", "skill": "قوانين الأسس"}, {"q": "حل التناسب: 4/6 = س/9 هو:", "opts": ["س = 5", "س = 6", "س = 7", "س = 8"], "ans": 1, "exp": "بالضرب التبادلي: 6س = 36، ومنها س = 6.", "skill": "التناسب والتشابه"}, {"q": "إذا كانت 30% من عدد تساوي 15، فما هو العدد؟", "opts": ["30", "45", "50", "60"], "ans": 2, "exp": "0.30 × س = 15 → س = 15 ÷ 0.30 = 50.", "skill": "النسبة المئوية"}, {"q": "ما قيمة 5⁰ (خمسة أس صفر)؟", "opts": ["0", "1", "5", "-5"], "ans": 1, "exp": "أي عدد غير صفري مرفوع للأس صفر يساوي 1.", "skill": "الأسس الصفرية"}]}, "sci": {"m1": [{"q": "المادة التي تتكون من نوع واحد فقط من الذرات تُسمى:", "opts": ["مخلوطاً", "مركباً", "عنصراً", "محلولاً"], "ans": 2, "exp": "العنصر مادة نقية تتكون من نوع واحد من الذرات مثل الأكسجين والحديد.", "skill": "العناصر والمركبات"}, {"q": "الخاصية التي تقاوم بها السوائل الجريان تُسمى:", "opts": ["الكثافة", "اللزوجة", "التبخر", "التكثف"], "ans": 1, "exp": "اللزوجة هي مقياس مقاومة السائل للتدفق مثل العسل.", "skill": "حالات المادة"}, {"q": "أين توجد البروتونات والنيوترونات في الذرة؟", "opts": ["في السحابة الإلكترونية", "في النواة", "خارج الذرة", "على السطح فقط"], "ans": 1, "exp": "تتركز البروتونات الموجبة والنيوترونات المتعادلة في مركز الذرة (النواة).", "skill": "تركيب الذرة"}, {"q": "تحول المادة من الحالة الغازية إلى الحالة السائلة يُسمى:", "opts": ["التبخر", "الانصهار", "التكثف", "التسامي"], "ans": 2, "exp": "التكثف هو تحول الغاز إلى سائل عند فقدان طاقة حرارية.", "skill": "تغيرات حالة المادة"}], "m2": [{"q": "الشحنة الكهربائية للإلكترون هي:", "opts": ["موجبة", "سالبة", "متعادلة", "مزدوجة"], "ans": 1, "exp": "الإلكترونات جسيمات سالبة الشحنة تدور حول النواة.", "skill": "تركيب الذرة"}, {"q": "المخلوط الذي تظهر فيه المواد ممزوجة بانتظام تام كالماء والملح يُسمى مخلوطاً:", "opts": ["غير متجانس", "متجانساً (محلولاً)", "مركباً كيميائياً", "عنصراً"], "ans": 1, "exp": "المحلول مخلوط متجانس لا يمكن تمييز مكوناته بالعين المجردة.", "skill": "المخاليط والمحاليل"}, {"q": "تُقاس الطاقة والشغل في النظام الدولي بوحدة:", "opts": ["النيوتن", "الجول", "الأمبير", "الباسكال"], "ans": 1, "exp": "وحدة قياس الطاقة والشغل هي الجول (J).", "skill": "الطاقة وتحولاتها"}, {"q": "طاقة الجسم الناتجة عن حركته تُسمى طاقة:", "opts": ["وضع", "حركية", "كيميائية", "نووية"], "ans": 1, "exp": "الطاقة الحركية تعتمد على كتلة الجسم وسرعته.", "skill": "أشكال الطاقة"}], "m3": [{"q": "الأحماض تُغيّر لون ورقة تباع الشمس الزرقاء إلى اللون:", "opts": ["الأخضر", "الأحمر", "الأصفر", "الأسود"], "ans": 1, "exp": "الأحماض تحمّر ورقة تباع الشمس الزرقاء، بينما القواعد تزرّق الحمراء.", "skill": "الأحماض والقواعد"}, {"q": "انتقال الطاقة الحرارية عبر الفراغ من الشمس إلى الأرض يتم بطريقة:", "opts": ["التوصيل", "الحمل", "الإشعاع", "الاحتكاك"], "ans": 2, "exp": "الإشعاع الحراري لا يحتاج إلى وسط مادي، لذا تنتقل حرارة الشمس عبر الفضاء بالإشعاع.", "skill": "انتقال الحرارة"}, {"q": "ما نوع الطاقة المختزنة في الروابط الكيميائية للطعام؟", "opts": ["طاقة ضوئية", "طاقة كيميائية", "طاقة صوتية", "طاقة كهربائية"], "ans": 1, "exp": "يحتوي الطعام والوقود على طاقة كيميائية مختزنة.", "skill": "الطاقة"}, {"q": "الرقم الهيدروجيني (pH) للماء النقي المتعادل يساوي:", "opts": ["0", "3", "7", "14"], "ans": 2, "exp": "المقياس يمتد من 0 إلى 14، والرقم 7 يمثل التعادل.", "skill": "الرقم الهيدروجيني"}]}, "en": {"m1": [{"q": "Choose the correct form: He ___ football every Friday.", "opts": ["play", "plays", "playing", "played"], "ans": 1, "exp": "In the present simple with 'He/She/It', we add -s to the verb: plays.", "skill": "Present Simple"}, {"q": "Complete the sentence: Look! The students ___ in the library now.", "opts": ["study", "studies", "are studying", "studied"], "ans": 2, "exp": "'Look!' and 'now' indicate Present Progressive: are studying.", "skill": "Present Progressive"}, {"q": "Choose the correct past tense: Yesterday, we ___ to the park.", "opts": ["go", "goes", "went", "going"], "ans": 2, "exp": "'Went' is the irregular past simple form of 'go'.", "skill": "Past Simple"}, {"q": "How ___ water do you drink every day?", "opts": ["many", "much", "few", "a"], "ans": 1, "exp": "'Water' is uncountable, so we use 'How much'.", "skill": "Quantifiers"}], "m2": [{"q": "Choose the correct adverb of frequency: Ali ___ prays on time (100%).", "opts": ["never", "rarely", "always", "sometimes"], "ans": 2, "exp": "'Always' represents 100% frequency.", "skill": "Adverbs of Frequency"}, {"q": "Did you ___ your homework last night?", "opts": ["finish", "finished", "finishing", "finishes"], "ans": 0, "exp": "After 'Did', we always use the base form of the verb (finish).", "skill": "Past Simple Questions"}, {"q": "She is good ___ mathematics.", "opts": ["in", "on", "at", "for"], "ans": 2, "exp": "The correct collocation is 'good at'.", "skill": "Prepositions"}, {"q": "Choose the comparative form of 'fast':", "opts": ["more fast", "faster", "fastest", "most fast"], "ans": 1, "exp": "Short adjectives add -er for the comparative: faster.", "skill": "Comparatives"}], "m3": [{"q": "There isn't ___ milk in the fridge.", "opts": ["some", "any", "many", "a"], "ans": 1, "exp": "We use 'any' in negative sentences and questions.", "skill": "Some / Any"}, {"q": "What ___ you doing at 7 PM yesterday?", "opts": ["was", "were", "is", "are"], "ans": 1, "exp": "With 'you' in the past progressive, we use 'were'.", "skill": "Past Progressive"}, {"q": "I would like ___ a cup of coffee, please.", "opts": ["order", "to order", "ordering", "ordered"], "ans": 1, "exp": "'Would like' is followed by 'to + base verb'.", "skill": "Polite Requests"}, {"q": "The opposite of 'expensive' is:", "opts": ["rich", "cheap", "heavy", "modern"], "ans": 1, "exp": "'Cheap' is the opposite of 'expensive'.", "skill": "Vocabulary"}]}}, "g3": {"ar": {"m1": [{"q": "اسم الفاعل من الفعل الثلاثي (كَتَبَ) هو:", "opts": ["مكتوب", "كاتِب", "مكتب", "كتابة"], "ans": 1, "exp": "يُصاغ اسم الفاعل من الفعل الثلاثي على وزن (فاعِل): كَتَبَ ← كاتِب.", "skill": "اسم الفاعل"}, {"q": "في قولنا: (نِعْمَ الخُلُقُ الصدقُ)، المخصوص بالمدح هو:", "opts": ["نِعْمَ", "الخُلُقُ", "الصدقُ", "محذوف"], "ans": 2, "exp": "يتكون أسلوب المدح من فعل المدح (نعم)، والفاعل (الخلق)، والمخصوص بالمدح (الصدق).", "skill": "المدح والذم"}, {"q": "ما نوع الحال في جملة: (عادَ الطالبُ مبتسماً)؟", "opts": ["حال مفردة", "حال جملة اسمية", "حال جملة فعلية", "حال شبه جملة"], "ans": 0, "exp": "«مبتسماً» كلمة واحدة ليست جملة ولا شبه جملة، لذا فهي حال مفردة منصوبة.", "skill": "الحال"}, {"q": "لماذا كُتبت الألف اللينة في آخر الفعل (دعا) قائمة؟", "opts": ["لأن أصلها ياء", "لأن أصلها واو", "لأنه فعل رباعي", "لأنه اسم أعجمي"], "ans": 1, "exp": "مضارع «دعا» هو «يدعو»، فأصل الألف واو، لذلك تُكتب قائمة في الفعل الثلاثي.", "skill": "الألف اللينة"}], "m2": [{"q": "أي الصيغ الآتية تمثل صيغة مبالغة على وزن (فَعُول)؟", "opts": ["عالم", "صبور", "معلوم", "مفتاح"], "ans": 1, "exp": "«صبور» على وزن «فَعُول» وتدل على كثرة الصبر، فهي صيغة مبالغة.", "skill": "صيغ المبالغة"}, {"q": "أسلوب القسم في: (واللهِ لأجتهدنَّ في دراستي) — ما أداة القسم؟", "opts": ["الواو", "اللام", "النون", "في"], "ans": 0, "exp": "الواو في «واللهِ» هي حرف قسم وجر.", "skill": "أسلوب القسم"}, {"q": "في جملة: (قرأتُ الكتابَ كلَّهُ)، كلمة «كلَّهُ» تُعرب:", "opts": ["توكيداً لفظياً", "توكيداً معنوياً منصوباً", "نعتاً منصوباً", "حالاً منصوبة"], "ans": 1, "exp": "«كل» المتصلة بضمير يعود على المؤكَّد تُعرب توكيداً معنوياً ويتبع المؤكَّد في الإعراب.", "skill": "التوكيد"}, {"q": "اسم الفاعل من الفعل غير الثلاثي (أَخلَصَ) هو:", "opts": ["خالص", "مُخلِص", "مُخلَص", "إخلاص"], "ans": 1, "exp": "يُصاغ اسم الفاعل من غير الثلاثي بإبدال حرف المضارعة ميماً مضمومة وكسر ما قبل الآخر: يُخلِص ← مُخلِص.", "skill": "اسم الفاعل"}], "m3": [{"q": "أي الكلمات الآتية تُعد اسم مفعول من فعل ثلاثي؟", "opts": ["محمود", "حامد", "حميد", "أحمد"], "ans": 0, "exp": "يُصاغ اسم المفعول من الفعل الثلاثي على وزن (مَفْعول): حُمِدَ ← مَحْمود.", "skill": "اسم المفعول"}, {"q": "في أسلوب الذم: (بئسَ الصفةُ الكذبُ)، فعل الذم هو:", "opts": ["الصفةُ", "الكذبُ", "بئسَ", "لا يوجد"], "ans": 2, "exp": "«بئسَ» فعل ماضٍ جامد لإنشاء الذم.", "skill": "المدح والذم"}, {"q": "أي الكلمات الآتية تُكتب ألفها اللينة على صورة ياء غير منقوطة (ى)؟", "opts": ["سما", "رمى", "علا", "نجا"], "ans": 1, "exp": "مضارع «رمى» هو «يرمي» فأصل الألف ياء، فتُكتب مقصورة (ى).", "skill": "الألف اللينة"}, {"q": "النعت في جملة (كرمت المدرسةُ طالباً متفوقاً) هو:", "opts": ["المدرسةُ", "طالباً", "متفوقاً", "كرمت"], "ans": 2, "exp": "«متفوقاً» صفة تطابق المنعوت (طالباً) في النصب والإفراد والتذكير والتنكير.", "skill": "النعت"}]}, "math": {"m1": [{"q": "ما حل المعادلة: 3س - 5 = 10 ؟", "opts": ["س = 3", "س = 5", "س = 15", "س = -5"], "ans": 1, "exp": "نضيف 5 للطرفين: 3س = 15، ثم نقسم على 3: س = 5.", "skill": "المعادلات الخطية"}, {"q": "ما ميل المستقيم المار بالنقطتين (1 ، 2) و (3 ، 8)؟", "opts": ["2", "3", "4", "6"], "ans": 1, "exp": "الميل م = (ص2 - ص1) / (س2 - س1) = (8 - 2) / (3 - 1) = 6 / 2 = 3.", "skill": "ميل المستقيم"}, {"q": "في معادلة المستقيم ص = 4س - 7، ما قيمة المقطع الصادي؟", "opts": ["4", "7", "-7", "-4"], "ans": 2, "exp": "في صيغة الميل والمقطع ص = م س + ب، يكون المقطع الصادي ب = -7.", "skill": "صيغة الميل والمقطع"}, {"q": "ما مجموعة حل المتباينة: س + 4 > 9 ؟", "opts": ["س > 5", "س < 5", "س > 13", "س ≥ 5"], "ans": 0, "exp": "بطرح 4 من الطرفين نحصل على: س > 5.", "skill": "حل المتباينات"}], "m2": [{"q": "إذا كانت د(س) = 2س + 3، فما قيمة د(4)؟", "opts": ["9", "10", "11", "14"], "ans": 2, "exp": "نعوض س = 4: د(4) = 2(4) + 3 = 8 + 3 = 11.", "skill": "الدوال"}, {"q": "ميل المستقيم الموازي للمستقيم ص = -2س + 5 يساوي:", "opts": ["2", "-2", "1/2", "5"], "ans": 1, "exp": "المستقيمان المتوازيان لهما الميل نفسه، إذن الميل = -2.", "skill": "المستقيمات المتوازية"}, {"q": "حل المتباينة: -2س ≤ 10 هو:", "opts": ["س ≤ -5", "س ≥ -5", "س ≤ 5", "س ≥ 5"], "ans": 1, "exp": "عند القسمة على عدد سالب (-2) نعكس إشارة المتباينة: س ≥ -5.", "skill": "متباينات الضرب والقسمة"}, {"q": "ما حل المعادلة: |س - 2| = 5 ؟", "opts": ["{7}", "{-3}", "{7 ، -3}", "{3 ، -7}"], "ans": 2, "exp": "إما س - 2 = 5 (س = 7) أو س - 2 = -5 (س = -3).", "skill": "معادلات القيمة المطلقة"}], "m3": [{"q": "ما الحد التالي في المتتابعة الحسابية: 3 ، 7 ، 11 ، 15 ، ... ؟", "opts": ["18", "19", "20", "21"], "ans": 1, "exp": "الأساس د = 4، إذن الحد التالي = 15 + 4 = 19.", "skill": "المتتابعات الحسابية"}, {"q": "ميل المستقيم الأفقي يساوي دائماً:", "opts": ["1", "صفر", "غير معرّف", "-1"], "ans": 1, "exp": "المستقيم الأفقي لا يتغير فيه الإحداثي الصادي، لذا ميله يساوي صفراً.", "skill": "الميل"}, {"q": "إذا كان ميل مستقيم يساوي 1/3، فما ميل المستقيم العمودي عليه؟", "opts": ["1/3", "-1/3", "3", "-3"], "ans": 3, "exp": "ميل العمودي هو المعكوس المقلوب: -3.", "skill": "المستقيمات المتعامدة"}, {"q": "العلاقة {(1،2)، (2،4)، (3،6)} تمثل دالة لأن:", "opts": ["جميع الأعداد زوجية", "كل عنصر في المجال ارتبط بعنصر واحد فقط في المدى", "المجال يساوي المدى", "عدد الأزواج فردي"], "ans": 1, "exp": "شرط الدالة ألا يتكرر أي عنصر في المجال مع قيمتين مختلفتين في المدى.", "skill": "تمييز الدوال"}]}, "sci": {"m1": [{"q": "ما نوع الصدع الذي ينتج عن قوى الشد في الصفائح الأرضية؟", "opts": ["صدع عادي", "صدع عكسي", "صدع جانبي", "طية محدبة"], "ans": 0, "exp": "قوى الشد تُباعد الصخور وتكوّن الصدع العادي.", "skill": "الزلازل والصفائح"}, {"q": "الموجات الزلزالية الأسرع وصولاً إلى محطات الرصد هي الموجات:", "opts": ["السطحية", "الثانوية (S)", "الأولية (P)", "الصوتية"], "ans": 2, "exp": "الموجات الأولية (P) هي الأسرع وتنتقل عبر المواد الصلبة والسائلة.", "skill": "الموجات الزلزالية"}, {"q": "يُقاس مقدار قوة الزلزال بمقياس:", "opts": ["نيوتن", "ريختر", "سلسيوس", "باسكال"], "ans": 1, "exp": "مقياس ريختر يقيس الطاقة المتحررة من الزلزال (قوته).", "skill": "قياس الزلازل"}, {"q": "العناصر الموجودة في العمود 18 من الجدول الدوري تُسمى:", "opts": ["الفلزات القلوية", "الهالوجينات", "الغازات النبيلة", "أشباه الفلزات"], "ans": 2, "exp": "المجموعة 18 هي الغازات النبيلة المستقرة كيميائياً مثل الهيليوم والنيون.", "skill": "الجدول الدوري"}], "m2": [{"q": "العدد الذري للعنصر يساوي عدد:", "opts": ["النيوترونات", "البروتونات في النواة", "الكتلة الذرية", "مستويات الطاقة"], "ans": 1, "exp": "العدد الذري هو عدد البروتونات الموجبة في نواة الذرة وهو يميز كل عنصر.", "skill": "التركيب الذري"}, {"q": "الرابطة التي تنشأ نتيجة تشارك الذرات في الإلكترونات تُسمى رابطة:", "opts": ["أيونية", "تساهمية", "فلزية", "هيدروجينية"], "ans": 1, "exp": "الرابطة التساهمية تقوم على المشاركة بالإلكترونات بين اللافلزات.", "skill": "الروابط الكيميائية"}, {"q": "أي مما يأتي يُعد من خصائص الفلزات؟", "opts": ["رديئة التوصيل للحرارة", "لامعة وقابلة للطرق والسحب", "هشة وتنكسر بسهولة", "غازات في درجة حرارة الغرفة"], "ans": 1, "exp": "الفلزات تتميز باللمعان وجودة التوصيل للحرارة والكهرباء وقابليتها للطرق والسحب.", "skill": "تصنيف العناصر"}, {"q": "نقطة على سطح الأرض تقع مباشرة فوق بؤرة الزلزال تُسمى:", "opts": ["البؤرة", "المركز السطحي للزلزال", "الصدع", "الفوهة"], "ans": 1, "exp": "المركز السطحي للزلزال يقع عمودياً فوق بؤرة الزلزال في باطن الأرض.", "skill": "الزلازل"}], "m3": [{"q": "في التفاعل الكيميائي الطارد للحرارة:", "opts": ["تُمتص طاقة حرارية", "تتحرر طاقة حرارية إلى المحيط", "لا تتغير درجة الحرارة", "يتجمد الوسط دائماً"], "ans": 1, "exp": "التفاعلات الطاردة للحرارة تُطلق طاقة حرارية مثل تفاعلات الاحتراق.", "skill": "التفاعلات الكيميائية"}, {"q": "أي البراكين الآتية تكون جوانبه قليلة الانحدار وواسعة الامتداد؟", "opts": ["البراكين الدرعية", "البراكين المخروطية", "البراكين المركبة", "الثوران الشقي فقط"], "ans": 0, "exp": "البراكين الدرعية تتكون من لابة بازلتية قليلة اللزوجة فتنتشر لمسافات واسعة.", "skill": "البراكين"}, {"q": "العنصر الذي رمزه الكيميائي (Na) هو:", "opts": ["النيتروجين", "الصوديوم", "النيون", "النيكل"], "ans": 1, "exp": "Na هو الرمز الكيميائي لعنصر الصوديوم.", "skill": "رموز العناصر"}, {"q": "الرابطة بين أيون الصوديوم الموجب (Na+) وأيون الكلوريد السالب (Cl-) هي رابطة:", "opts": ["تساهمية", "أيونية", "فلزية", "قطبية"], "ans": 1, "exp": "تنشأ الرابطة الأيونية بالتجاذب الكهربائي بين أيون موجب وأيون سالب.", "skill": "الروابط الكيميائية"}]}, "en": {"m1": [{"q": "Choose the correct form: I have ___ in Arar since 2018.", "opts": ["live", "lived", "living", "lives"], "ans": 1, "exp": "Present Perfect uses 'have/has + past participle' (lived).", "skill": "Present Perfect"}, {"q": "Choose the correct word: He has studied English ___ five years.", "opts": ["since", "for", "ago", "yet"], "ans": 1, "exp": "We use 'for' with a duration of time (five years), and 'since' with a starting point.", "skill": "Since / For"}, {"q": "Complete the passive sentence: The letter ___ yesterday.", "opts": ["was sent", "sent", "is sending", "send"], "ans": 0, "exp": "Past Simple Passive uses 'was/were + past participle': was sent.", "skill": "Passive Voice"}, {"q": "If it rains tomorrow, we ___ at home.", "opts": ["stay", "will stay", "stayed", "staying"], "ans": 1, "exp": "First Conditional: If + Present Simple, will + base verb.", "skill": "Conditionals"}], "m2": [{"q": "Choose the correct relative pronoun: The teacher ___ helped us is very kind.", "opts": ["which", "who", "where", "when"], "ans": 1, "exp": "We use 'who' to refer to people.", "skill": "Relative Clauses"}, {"q": "She hasn't finished her project ___.", "opts": ["already", "just", "yet", "ever"], "ans": 2, "exp": "'Yet' is used at the end of negative sentences and questions in Present Perfect.", "skill": "Present Perfect"}, {"q": "You ___ wear your seatbelt when driving. It's the law.", "opts": ["must", "might", "could", "can't"], "ans": 0, "exp": "'Must' expresses strong obligation or rules.", "skill": "Modals of Obligation"}, {"q": "This book is ___ interesting than the other one.", "opts": ["most", "more", "as", "much"], "ans": 1, "exp": "Long adjectives use 'more + adjective + than' for comparisons.", "skill": "Comparatives"}], "m3": [{"q": "I used to ___ cartoons when I was young.", "opts": ["watch", "watched", "watching", "watches"], "ans": 0, "exp": "'Used to' is followed by the base form of the verb (watch).", "skill": "Used to"}, {"q": "Choose the correct tag question: You like science, ___?", "opts": ["do you", "don't you", "aren't you", "didn't you"], "ans": 1, "exp": "A positive present simple statement takes a negative tag: don't you?", "skill": "Tag Questions"}, {"q": "He asked me where I ___.", "opts": ["live", "lived", "am living", "will live"], "ans": 1, "exp": "In reported speech after a past reporting verb ('asked'), present shifts to past (lived).", "skill": "Reported Speech"}, {"q": "What does 'essential' mean?", "opts": ["optional", "very important", "difficult", "expensive"], "ans": 1, "exp": "'Essential' means extremely important or necessary.", "skill": "Vocabulary"}]}}};
+
+    const GRADE_LABELS = {
+      g1: "الصف الأول المتوسط",
+      g2: "الصف الثاني المتوسط",
+      g3: "الصف الثالث المتوسط"
+    };
+    const SUBJECT_LABELS = {
+      ar: "اللغة العربية (لغتي الخالدة)",
+      math: "الرياضيات",
+      sci: "العلوم",
+      en: "اللغة الإنجليزية (Super Goal)"
+    };
+    const MODEL_LABELS = {
+      m1: "نموذج مركزي (1)",
+      m2: "نموذج مركزي (2)",
+      m3: "نموذج مركزي (3)",
+      all: "اختبار مركزي شامل"
+    };
+    const LETTERS_AR = ["أ", "ب", "ج", "د"];
+    const LETTERS_EN = ["A", "B", "C", "D"];
+
+    let selectedGrade = "g1";
+    let selectedSubject = "ar";
+    let selectedModel = "m1";
+    let examMode = "practice";
+
+    let currentQuestions = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+
+    // Glass Alert auto-hide after 5 seconds
+    const glassAlert = document.getElementById("glassAlert");
+    const closeGlassBtn = document.getElementById("closeGlassAlert");
+    function hideGlassAlert() {
+      if (glassAlert && !glassAlert.classList.contains("hide")) {
+        glassAlert.classList.add("hide");
+        setTimeout(() => { glassAlert.style.display = "none"; }, 460);
+      }
+    }
+    closeGlassBtn.addEventListener("click", hideGlassAlert);
+    setTimeout(hideGlassAlert, 5000);
+
+    // Selection buttons
+    document.querySelectorAll("#gradeTabs .grade-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#gradeTabs .grade-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedGrade = btn.dataset.grade;
+      });
+    });
+
+    document.querySelectorAll("#subjectsGrid .subject-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#subjectsGrid .subject-card").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSubject = btn.dataset.subject;
+      });
+    });
+
+    document.querySelectorAll("#modelsGrid .model-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#modelsGrid .model-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedModel = btn.dataset.model;
+      });
+    });
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startExam() {
+      examMode = document.getElementById("examMode").value;
+      const subjectData = QUESTIONS_DB[selectedGrade][selectedSubject];
+
+      if (selectedModel === "all") {
+        const combined = [...subjectData.m1, ...subjectData.m2, ...subjectData.m3];
+        currentQuestions = shuffle(combined).slice(0, 10);
+      } else {
+        currentQuestions = [...subjectData[selectedModel]];
+      }
+
+      userAnswers = new Array(currentQuestions.length).fill(null);
+      currentIndex = 0;
+      elapsedSeconds = 0;
+
+      document.getElementById("metaGrade").textContent = GRADE_LABELS[selectedGrade];
+      document.getElementById("metaSubject").textContent = SUBJECT_LABELS[selectedSubject];
+      document.getElementById("metaModel").textContent = MODEL_LABELS[selectedModel];
+
+      document.getElementById("setupScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
+
+      clearInterval(timerInterval);
+      document.getElementById("timerDisplay").textContent = "00:00";
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        document.getElementById("timerDisplay").textContent = formatTime(elapsedSeconds);
+      }, 1000);
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = currentQuestions[currentIndex];
+      const isEn = selectedSubject === "en";
+      const letters = isEn ? LETTERS_EN : LETTERS_AR;
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+
+      document.getElementById("progressFill").style.width = `${(answeredCount / currentQuestions.length) * 100}%`;
+
+      // Question navigator
+      const qNav = document.getElementById("qNav");
+      qNav.innerHTML = "";
+      currentQuestions.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "q-dot";
+        if (idx === currentIndex) dot.classList.add("current");
+        else if (userAnswers[idx] !== null) dot.classList.add("answered");
+        dot.textContent = idx + 1;
+        dot.addEventListener("click", () => {
+          currentIndex = idx;
+          renderQuestion();
+        });
+        qNav.appendChild(dot);
+      });
+
+      document.getElementById("skillTag").textContent = `ناتج التعلم: ${q.skill}`;
+      const qText = document.getElementById("questionText");
+      qText.textContent = `${currentIndex + 1}. ${q.q}`;
+      qText.className = isEn ? "question-text ltr" : "question-text";
+
+      const optionsList = document.getElementById("optionsList");
+      optionsList.innerHTML = "";
+
+      const chosen = userAnswers[currentIndex];
+      const showImmediate = examMode === "practice" && chosen !== null;
+
+      q.opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isEn ? "opt-btn ltr" : "opt-btn";
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+
+        if (showImmediate) {
+          btn.disabled = true;
+          if (i === q.ans) btn.classList.add("correct");
+          else if (i === chosen && chosen !== q.ans) btn.classList.add("wrong");
+        } else if (chosen === i) {
+          btn.classList.add("selected");
+        }
+
+        btn.addEventListener("click", () => {
+          userAnswers[currentIndex] = i;
+          renderQuestion();
+        });
+        optionsList.appendChild(btn);
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      if (showImmediate) {
+        fb.classList.remove("hidden", "ok", "err");
+        if (chosen === q.ans) {
+          fb.classList.add("ok");
+          fb.innerHTML = `<strong>✔ إجابة صحيحة!</strong><br>${q.exp}`;
+        } else {
+          fb.classList.add("err");
+          fb.innerHTML = `<strong>✖ إجابة غير صحيحة.</strong> الإجابة الصحيحة هي: <strong>${q.opts[q.ans]}</strong><br>${q.exp}`;
+        }
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      const isLast = currentIndex === currentQuestions.length - 1;
+      document.getElementById("nextBtn").classList.toggle("hidden", isLast);
+      document.getElementById("finishBtn").classList.toggle("hidden", !isLast);
+    }
+
+    function finishExam() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        const ok = confirm(`تبقى ${unanswered} سؤال لم تجب عنه. هل تريد تسليم الاختبار الآن؟`);
+        if (!ok) return;
+      }
+      clearInterval(timerInterval);
+
+      let correctCount = 0;
+      currentQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.ans) correctCount++;
+      });
+      const total = currentQuestions.length;
+      const pct = Math.round((correctCount / total) * 100);
+
+      let mastery = "يحتاج إلى مراجعة إضافية عبر بوابة عين";
+      if (pct >= 90) mastery = "ممتاز — إتقان متقدم 🌟";
+      else if (pct >= 80) mastery = "جيد جداً — مستوى متميز 👏";
+      else if (pct >= 65) mastery = "جيد — استمر في التدريب 👍";
+
+      const studentName = document.getElementById("studentName").value.trim() || "طالب مدرسة حذيفة بن اليمان";
+      document.getElementById("scorePercent").textContent = `${pct}%`;
+      document.getElementById("masteryLevel").textContent = mastery;
+      document.getElementById("resStudent").textContent = studentName;
+      document.getElementById("resGrade").textContent = GRADE_LABELS[selectedGrade];
+      document.getElementById("resSubject").textContent = SUBJECT_LABELS[selectedSubject];
+      document.getElementById("resModel").textContent = MODEL_LABELS[selectedModel];
+      document.getElementById("resScore").textContent = `${correctCount} من ${total}`;
+      document.getElementById("resTime").textContent = formatTime(elapsedSeconds);
+
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+
+      renderReview("all");
+    }
+
+    function renderReview(filter) {
+      const list = document.getElementById("reviewList");
+      list.innerHTML = "";
+      let shown = 0;
+
+      currentQuestions.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        const isCorrect = ans === q.ans;
+        if (filter === "correct" && !isCorrect) return;
+        if (filter === "wrong" && isCorrect) return;
+        shown++;
+
+        const div = document.createElement("div");
+        div.className = `review-item ${isCorrect ? "ok" : "err"}`;
+        const userAnsText = ans !== null ? q.opts[ans] : "لم تتم الإجابة";
+        div.innerHTML = `
+          <div style="font-weight:800; margin-bottom:6px;">${idx + 1}. ${q.q}</div>
+          <div style="font-size:14px; margin-bottom:4px;">إجابتك: <strong style="color:${isCorrect ? "var(--success)" : "var(--danger)"}">${userAnsText}</strong></div>
+          ${!isCorrect ? `<div style="font-size:14px; margin-bottom:4px;">الإجابة الصحيحة: <strong style="color:var(--success)">${q.opts[q.ans]}</strong></div>` : ""}
+          <div style="font-size:13.5px; color:var(--muted);">💡 التوضيح: ${q.exp}</div>
+        `;
+        list.appendChild(div);
+      });
+
+      if (shown === 0) {
+        list.innerHTML = `<p style="color:var(--muted); text-align:center; padding:14px;">لا توجد أسئلة ضمن هذا التصنيف.</p>`;
+      }
+    }
+
+    document.getElementById("startExamBtn").addEventListener("click", startExam);
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (currentIndex < currentQuestions.length - 1) { currentIndex++; renderQuestion(); }
+    });
+    document.getElementById("finishBtn").addEventListener("click", finishExam);
+    document.getElementById("retryBtn").addEventListener("click", startExam);
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("setupScreen").classList.remove("hidden");
+    });
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderReview(btn.dataset.filter));
+    });
+  </script>
+</body>
+</html>
