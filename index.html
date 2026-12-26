@@ -675,6 +675,281 @@
       body { background: #fff; }
       .result-card-print { border: 2px solid #000; box-shadow: none; }
     }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .admin-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .admin-open-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-2px);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 32, 30, 0.58);
+      backdrop-filter: blur(5px);
+      z-index: 10000;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: 18px;
+      width: min(96%, 430px);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+    }
+    .modal-card.wide {
+      width: min(96%, 680px);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-header h3 {
+      color: var(--primary-dark);
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .modal-x {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Admin Dashboard */
+    .admin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .admin-tab-btn {
+      padding: 10px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .admin-tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f4faf9 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+    }
+    .kpi-card.accent { border-top-color: var(--accent); }
+    .kpi-card.gold { border-top-color: var(--gold); }
+    .kpi-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .kpi-card strong {
+      font-size: 24px;
+      color: var(--primary-dark);
+      font-weight: 900;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .toolbar-group input, .toolbar-group select {
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    .btn-word {
+      background: #1b5ebe;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-word:hover { background: #154b98; }
+    .btn-excel {
+      background: #167a44;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-excel:hover { background: #106035; }
+    .btn-danger {
+      background: #fdecec;
+      color: #c62828;
+      border: 1px solid #f5c2c7;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-danger:hover { background: #c62828; color: #fff; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 760px;
+    }
+    table.admin-table th {
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 10px;
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    table.admin-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.admin-table tr:nth-child(even) td {
+      background: #f9fcfc;
+    }
+    .q-admin-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .q-admin-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .q-admin-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px;
+      margin: 8px 0;
+      font-size: 13.5px;
+    }
+    .q-opt-chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #f4f7f8;
+      border: 1px solid var(--border);
+    }
+    .q-opt-chip.is-ans {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: #0f5132;
+      font-weight: 700;
+    }
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .form-grid textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      resize: vertical;
+      min-height: 70px;
+    }
+    .note-banner {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #075985;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
   </style>
 </head>
 <body>
@@ -704,10 +979,13 @@
           <p>محاكي الاختبارات المركزية التفاعلي — الفصل الدراسي الأول 1448 هـ</p>
         </div>
       </div>
-      <a class="ien-btn" href="https://ien.edu.sa" target="_blank" rel="noopener noreferrer">
-        <span>🌐</span>
-        <span>بوابة عين الإثرائية (ien.edu.sa)</span>
-      </a>
+      <div class="header-actions">
+        <a class="ien-btn" href="https://ien.edu.sa" target="_blank" rel="noopener noreferrer">
+          <span>🌐</span>
+          <span>بوابة عين الإثرائية (ien.edu.sa)</span>
+        </a>
+        <button type="button" id="openAdminBtn" class="admin-open-btn">⚙️ لوحة التحكم</button>
+      </div>
     </div>
   </header>
 
@@ -859,7 +1137,181 @@
         <div id="reviewList"></div>
       </div>
     </section>
+
+    <!-- Admin Dashboard Screen -->
+    <section id="adminScreen" class="card hidden">
+      <div class="admin-topbar">
+        <div>
+          <h2 style="color:var(--primary-dark); font-size:21px;">⚙️ لوحة التحكم الإدارية</h2>
+          <p style="color:var(--muted); font-size:13.5px;">إدارة بنك الأسئلة، متابعة زوار اليوم وسجل المختبرين، وتصدير التقارير (Word / Excel)</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="adminBackBtn" class="btn-secondary">🏠 العودة للمنصة</button>
+          <button type="button" id="adminLogoutBtn" class="btn-danger">🔒 تسجيل الخروج</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" data-tab="stats">📊 الإحصائيات وأسماء المختبرين</button>
+        <button type="button" class="admin-tab-btn" data-tab="questions">📝 إدارة الأسئلة (تعديل وإضافة)</button>
+      </div>
+
+      <!-- Tab 1: Stats & Examinees -->
+      <div id="adminTabStats">
+        <div class="kpi-grid">
+          <div class="kpi-card"><small>زوار اليوم</small><strong id="kpiTodayVisits">0</strong></div>
+          <div class="kpi-card accent"><small>إجمالي الزوار</small><strong id="kpiTotalVisits">0</strong></div>
+          <div class="kpi-card gold"><small>المختبرون اليوم</small><strong id="kpiTodayExaminees">0</strong></div>
+          <div class="kpi-card"><small>إجمالي المختبرين</small><strong id="kpiTotalExaminees">0</strong></div>
+          <div class="kpi-card accent"><small>متوسط الدرجات</small><strong id="kpiAvgScore">0%</strong></div>
+        </div>
+
+        <div class="note-banner">
+          ℹ️ يتم حفظ إحصائيات الزوار وسجل المختبرين والتعديلات على الأسئلة تلقائياً داخل المتصفح الحالي. يمكنك تصدير السجلات في أي وقت بصيغة <strong>Word (.docx)</strong> أو <strong>Excel (.xlsx)</strong>.
+        </div>
+
+        <div class="toolbar-row">
+          <div class="toolbar-group">
+            <input type="text" id="filterExamineeSearch" placeholder="🔍 بحث باسم الطالب..." />
+            <select id="filterExamineeGrade">
+              <option value="all">جميع الصفوف</option>
+              <option value="g1">الأول المتوسط</option>
+              <option value="g2">الثاني المتوسط</option>
+              <option value="g3">الثالث المتوسط</option>
+            </select>
+            <select id="filterExamineeSubject">
+              <option value="all">جميع المواد</option>
+              <option value="ar">اللغة العربية</option>
+              <option value="math">الرياضيات</option>
+              <option value="sci">العلوم</option>
+              <option value="en">اللغة الإنجليزية</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" id="exportExamineesDocx" class="btn-word">📄 تصدير Word (.docx)</button>
+            <button type="button" id="exportExamineesXlsx" class="btn-excel">📊 تصدير Excel (.xlsx)</button>
+            <button type="button" id="clearExamineesBtn" class="btn-danger">🗑️ مسح السجلات</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>اسم الطالب</th>
+                <th>الصف</th>
+                <th>المادة</th>
+                <th>النموذج</th>
+                <th>الدرجة</th>
+                <th>النسبة</th>
+                <th>مستوى الإتقان</th>
+                <th>الزمن</th>
+                <th>التاريخ والوقت</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="examineesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Question Manager -->
+      <div id="adminTabQuestions" class="hidden">
+        <div class="toolbar-row">
+          <div class="toolbar-group">
+            <select id="qmGrade">
+              <option value="g1">الصف الأول المتوسط</option>
+              <option value="g2">الصف الثاني المتوسط</option>
+              <option value="g3">الصف الثالث المتوسط</option>
+            </select>
+            <select id="qmSubject">
+              <option value="ar">اللغة العربية (لغتي الخالدة)</option>
+              <option value="math">الرياضيات</option>
+              <option value="sci">العلوم</option>
+              <option value="en">اللغة الإنجليزية (Super Goal)</option>
+            </select>
+            <select id="qmModel">
+              <option value="m1">نموذج مركزي (1)</option>
+              <option value="m2">نموذج مركزي (2)</option>
+              <option value="m3">نموذج مركزي (3)</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" id="addQuestionBtn" class="btn-primary" style="padding:10px 16px; font-size:14px;">➕ إضافة سؤال جديد</button>
+            <button type="button" id="exportQuestionsDocx" class="btn-word">📄 تصدير الأسئلة (.docx)</button>
+            <button type="button" id="exportQuestionsXlsx" class="btn-excel">📊 تصدير الأسئلة (.xlsx)</button>
+            <button type="button" id="resetQuestionsBtn" class="btn-danger">🔄 استعادة الافتراضي</button>
+          </div>
+        </div>
+
+        <div id="qmCountBanner" style="font-size:14px; font-weight:700; color:var(--primary-dark); margin-bottom:12px;"></div>
+        <div id="qmList"></div>
+      </div>
+    </section>
   </main>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🔐 دخول لوحة التحكم</h3>
+        <button type="button" class="modal-x" id="closeLoginModal">&times;</button>
+      </div>
+      <div class="input-group" style="margin-bottom:14px;">
+        <label for="adminPassInput">كلمة المرور</label>
+        <input type="password" id="adminPassInput" placeholder="أدخل كلمة المرور" autocomplete="off" />
+      </div>
+      <div id="loginErrorMsg" class="hidden" style="color:var(--danger); font-size:13.5px; font-weight:700; margin-bottom:12px;">
+        ✖ كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى.
+      </div>
+      <button type="button" id="submitLoginBtn" class="btn-primary" style="width:100%;">دخول</button>
+    </div>
+  </div>
+
+  <!-- Add / Edit Question Modal -->
+  <div id="qEditModal" class="modal-backdrop hidden">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h3 id="qEditModalTitle">إضافة سؤال جديد</h3>
+        <button type="button" class="modal-x" id="closeQEditModal">&times;</button>
+      </div>
+      <div class="form-grid">
+        <div class="input-group">
+          <label for="qeSkill">ناتج التعلم / المهارة</label>
+          <input type="text" id="qeSkill" placeholder="مثال: الحروف الناسخة / نظرية فيثاغورس" />
+        </div>
+        <div class="input-group">
+          <label for="qeText">نص السؤال</label>
+          <textarea id="qeText" placeholder="اكتب نص السؤال هنا..."></textarea>
+        </div>
+        <div class="student-row" style="margin-bottom:0;">
+          <div class="input-group"><label for="qeOpt0">الخيار الأول (أ / A)</label><input type="text" id="qeOpt0" /></div>
+          <div class="input-group"><label for="qeOpt1">الخيار الثاني (ب / B)</label><input type="text" id="qeOpt1" /></div>
+          <div class="input-group"><label for="qeOpt2">الخيار الثالث (ج / C)</label><input type="text" id="qeOpt2" /></div>
+          <div class="input-group"><label for="qeOpt3">الخيار الرابع (د / D)</label><input type="text" id="qeOpt3" /></div>
+        </div>
+        <div class="input-group">
+          <label for="qeAns">الإجابة الصحيحة</label>
+          <select id="qeAns">
+            <option value="0">الخيار الأول (أ / A)</option>
+            <option value="1">الخيار الثاني (ب / B)</option>
+            <option value="2">الخيار الثالث (ج / C)</option>
+            <option value="3">الخيار الرابع (د / D)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="qeExp">التوضيح / التعليل التعليمي</label>
+          <textarea id="qeExp" placeholder="اكتب شرح سبب الإجابة الصحيحة..."></textarea>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
+          <button type="button" id="cancelQEditBtn" class="btn-secondary">إلغاء</button>
+          <button type="button" id="saveQEditBtn" class="btn-primary" style="padding:11px 24px;">💾 حفظ السؤال</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <footer>
     مدرسة حذيفة بن اليمان المتوسطة بعرعر &bull; منصة محاكي الاختبارات المركزية للفصل الدراسي الأول 1448 هـ &bull; للاستزادة والمراجعة: <a href="https://ien.edu.sa" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">بوابة عين الإثرائية</a>
@@ -1124,6 +1576,23 @@
       document.getElementById("resScore").textContent = `${correctCount} من ${total}`;
       document.getElementById("resTime").textContent = formatTime(elapsedSeconds);
 
+      // Save examinee attempt to Admin Control Panel log
+      addExamineeRecord({
+        id: Date.now(),
+        name: studentName,
+        gradeKey: selectedGrade,
+        grade: GRADE_LABELS[selectedGrade],
+        subjectKey: selectedSubject,
+        subject: SUBJECT_LABELS[selectedSubject],
+        model: MODEL_LABELS[selectedModel],
+        scoreText: `${correctCount} من ${total}`,
+        pct,
+        mastery,
+        time: formatTime(elapsedSeconds),
+        dateKey: getTodayKey(),
+        dateTime: new Date().toLocaleString("ar-SA")
+      });
+
       document.getElementById("examScreen").classList.add("hidden");
       document.getElementById("resultScreen").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1180,6 +1649,699 @@
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => renderReview(btn.dataset.filter));
     });
+
+    // =========================================================================
+    // STORAGE KEYS & INITIALIZATION (Visitors, Examinees, Custom Questions)
+    // =========================================================================
+    const ADMIN_PASS = "Fayez1982";
+    const KEY_CUSTOM_DB = "hudhayfah_questions_db_1448_v3";
+    const KEY_VISITS = "hudhayfah_visits_1448_v3";
+    const KEY_EXAMINEES = "hudhayfah_examinees_1448_v3";
+
+    const DEFAULT_QUESTIONS_DB = JSON.parse(JSON.stringify(QUESTIONS_DB));
+
+    function loadCustomQuestionsIntoDB() {
+      try {
+        const saved = localStorage.getItem(KEY_CUSTOM_DB);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          Object.keys(QUESTIONS_DB).forEach(k => delete QUESTIONS_DB[k]);
+          Object.assign(QUESTIONS_DB, parsed);
+        }
+      } catch (e) {}
+    }
+    function saveQuestionsDB() {
+      try { localStorage.setItem(KEY_CUSTOM_DB, JSON.stringify(QUESTIONS_DB)); } catch (e) {}
+      updateModelCountsOnHome();
+    }
+    loadCustomQuestionsIntoDB();
+
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function recordVisit() {
+      try {
+        const data = JSON.parse(localStorage.getItem(KEY_VISITS) || '{"total":0,"byDate":{}}');
+        const today = getTodayKey();
+        data.total = (data.total || 0) + 1;
+        data.byDate = data.byDate || {};
+        data.byDate[today] = (data.byDate[today] || 0) + 1;
+        localStorage.setItem(KEY_VISITS, JSON.stringify(data));
+      } catch (e) {}
+    }
+    recordVisit();
+
+    function getVisitStats() {
+      try {
+        const data = JSON.parse(localStorage.getItem(KEY_VISITS) || '{"total":0,"byDate":{}}');
+        const today = getTodayKey();
+        return { total: data.total || 0, today: (data.byDate && data.byDate[today]) || 0 };
+      } catch (e) { return { total: 0, today: 0 }; }
+    }
+
+    function getExaminees() {
+      try { return JSON.parse(localStorage.getItem(KEY_EXAMINEES) || "[]"); }
+      catch (e) { return []; }
+    }
+    function saveExaminees(list) {
+      try { localStorage.setItem(KEY_EXAMINEES, JSON.stringify(list)); } catch (e) {}
+    }
+    function addExamineeRecord(rec) {
+      const list = getExaminees();
+      list.unshift(rec);
+      saveExaminees(list);
+    }
+
+    function updateModelCountsOnHome() {
+      const sd = QUESTIONS_DB[selectedGrade] && QUESTIONS_DB[selectedGrade][selectedSubject];
+      if (!sd) return;
+      ["m1", "m2", "m3"].forEach(m => {
+        const btn = document.querySelector(`#modelsGrid .model-btn[data-model="${m}"] span`);
+        if (btn && sd[m]) btn.textContent = `${sd[m].length} سؤالاً محكماً`;
+      });
+      const totalAvail = (sd.m1?.length || 0) + (sd.m2?.length || 0) + (sd.m3?.length || 0);
+      const allSpan = document.querySelector('#modelsGrid .model-btn[data-model="all"] span');
+      if (allSpan) allSpan.textContent = `${Math.min(20, totalAvail)} سؤالاً عشوائياً من النماذج`;
+    }
+    updateModelCountsOnHome();
+
+    // Hook into grade/subject clicks to refresh dynamic counts
+    document.querySelectorAll("#gradeTabs .grade-btn, #subjectsGrid .subject-card").forEach(btn => {
+      btn.addEventListener("click", updateModelCountsOnHome);
+    });
+
+    // =========================================================================
+    // PURE VANILLA JS ZIP + GENUINE .DOCX AND .XLSX EXPORTERS (OFFLINE READY)
+    // =========================================================================
+    const CRC_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZip(files) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      files.forEach(file => {
+        const nameBytes = encoder.encode(file.name);
+        const dataBytes = typeof file.content === "string" ? encoder.encode(file.content) : file.content;
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        const lh = new ArrayBuffer(30 + nameBytes.length);
+        const lv = new DataView(lh);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8
+        lv.setUint16(8, 0, true);      // STORE
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        new Uint8Array(lh, 30).set(nameBytes);
+
+        localParts.push(new Uint8Array(lh), dataBytes);
+
+        const ch = new ArrayBuffer(46 + nameBytes.length);
+        const cv = new DataView(ch);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        new Uint8Array(ch, 46).set(nameBytes);
+
+        centralParts.push(new Uint8Array(ch));
+        offset += 30 + nameBytes.length + size;
+      });
+
+      let cdSize = 0;
+      centralParts.forEach(p => { cdSize += p.length; });
+
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: "application/zip" });
+    }
+
+    function escXml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 200);
+    }
+
+    function exportTableToDocx(title, subtitle, headers, rows, filename) {
+      const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`;
+
+      const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+      const headerRowXml = `<w:tr><w:trPr><w:tblHeader/></w:trPr>${headers.map(h =>
+        `<w:tc><w:tcPr><w:shd w:val="clear" w:color="auto" w:fill="0F5C52"/></w:tcPr><w:p><w:pPr><w:bidi/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="FFFFFF"/><w:sz w:val="20"/></w:rPr><w:t>${escXml(h)}</w:t></w:r></w:p></w:tc>`
+      ).join("")}</w:tr>`;
+
+      const bodyRowsXml = rows.map((r, rIdx) => {
+        const fill = rIdx % 2 === 1 ? "F4F8F8" : "FFFFFF";
+        return `<w:tr>${r.map(cell =>
+          `<w:tc><w:tcPr><w:shd w:val="clear" w:color="auto" w:fill="${fill}"/></w:tcPr><w:p><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr><w:r><w:rPr><w:sz w:val="19"/></w:rPr><w:t xml:space="preserve">${escXml(cell)}</w:t></w:r></w:p></w:tc>`
+        ).join("")}</w:tr>`;
+      }).join("");
+
+      const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p><w:pPr><w:bidi/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="30"/><w:color w:val="0F5C52"/></w:rPr><w:t>مدرسة حذيفة بن اليمان المتوسطة بعرعر</w:t></w:r></w:p>
+    <w:p><w:pPr><w:bidi/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="24"/><w:color w:val="1D7A8C"/></w:rPr><w:t>${escXml(title)}</w:t></w:r></w:p>
+    <w:p><w:pPr><w:bidi/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="20"/><w:color w:val="5A6D75"/></w:rPr><w:t>${escXml(subtitle)}</w:t></w:r></w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:bidiVisual/>
+        <w:tblW w:w="5000" w:type="pct"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:sz="4" w:space="0" w:color="B8C9CE"/>
+          <w:left w:val="single" w:sz="4" w:space="0" w:color="B8C9CE"/>
+          <w:bottom w:val="single" w:sz="4" w:space="0" w:color="B8C9CE"/>
+          <w:right w:val="single" w:sz="4" w:space="0" w:color="B8C9CE"/>
+          <w:insideH w:val="single" w:sz="4" w:space="0" w:color="DCE5E8"/>
+          <w:insideV w:val="single" w:sz="4" w:space="0" w:color="DCE5E8"/>
+        </w:tblBorders>
+      </w:tblPr>
+      ${headerRowXml}
+      ${bodyRowsXml}
+    </w:tbl>
+    <w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/></w:sectPr>
+  </w:body>
+</w:document>`;
+
+      const blob = buildZip([
+        { name: "[Content_Types].xml", content: contentTypes },
+        { name: "_rels/.rels", content: rels },
+        { name: "word/document.xml", content: docXml }
+      ]);
+      triggerDownload(new Blob([blob], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }), filename);
+    }
+
+    function colLetter(idx) {
+      let s = "";
+      let n = idx + 1;
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        s = String.fromCharCode(65 + rem) + s;
+        n = Math.floor((n - 1) / 26);
+      }
+      return s;
+    }
+
+    function exportTableToXlsx(sheetName, headers, rows, filename) {
+      const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+      const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const wbXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets><sheet name="${escXml(sheetName.slice(0, 31))}" sheetId="1" r:id="rId1"/></sheets>
+</workbook>`;
+
+      const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="2">
+    <font><sz val="11"/><name val="Arial"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>
+  </fonts>
+  <fills count="3">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF0F5C52"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFDCE5E8"/></left>
+      <right style="thin"><color rgb="FFDCE5E8"/></right>
+      <top style="thin"><color rgb="FFDCE5E8"/></top>
+      <bottom style="thin"><color rgb="FFDCE5E8"/></bottom>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="2">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+      const colsXml = `<cols>${headers.map((_, i) => `<col min="${i + 1}" max="${i + 1}" width="${i === 0 ? 8 : 22}" customWidth="1"/>`).join("")}</cols>`;
+
+      const allRows = [headers, ...rows];
+      const rowsXml = allRows.map((r, rIdx) => {
+        const rowNum = rIdx + 1;
+        const styleId = rIdx === 0 ? 1 : 0;
+        const cells = r.map((val, cIdx) => {
+          const ref = `${colLetter(cIdx)}${rowNum}`;
+          return `<c r="${ref}" t="inlineStr" s="${styleId}"><is><t>${escXml(val)}</t></is></c>`;
+        }).join("");
+        return `<row r="${rowNum}" ht="${rIdx === 0 ? 26 : 22}" customHeight="1">${cells}</row>`;
+      }).join("");
+
+      const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews>
+  ${colsXml}
+  <sheetData>${rowsXml}</sheetData>
+</worksheet>`;
+
+      const blob = buildZip([
+        { name: "[Content_Types].xml", content: contentTypes },
+        { name: "_rels/.rels", content: rels },
+        { name: "xl/workbook.xml", content: wbXml },
+        { name: "xl/_rels/workbook.xml.rels", content: wbRels },
+        { name: "xl/styles.xml", content: stylesXml },
+        { name: "xl/worksheets/sheet1.xml", content: sheetXml }
+      ]);
+      triggerDownload(new Blob([blob], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), filename);
+    }
+
+    // =========================================================================
+    // ADMIN PANEL UI LOGIC
+    // =========================================================================
+    let isAdminLoggedIn = false;
+    let editingQIndex = -1; // -1 means adding new
+
+    const adminLoginModal = document.getElementById("adminLoginModal");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const loginErrorMsg = document.getElementById("loginErrorMsg");
+    const adminScreen = document.getElementById("adminScreen");
+
+    function showAdminPanel() {
+      clearInterval(timerInterval);
+      document.getElementById("setupScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      adminScreen.classList.remove("hidden");
+      renderAdminStats();
+      renderQuestionManager();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      if (isAdminLoggedIn) {
+        showAdminPanel();
+      } else {
+        adminPassInput.value = "";
+        loginErrorMsg.classList.add("hidden");
+        adminLoginModal.classList.remove("hidden");
+        setTimeout(() => adminPassInput.focus(), 60);
+      }
+    });
+
+    document.getElementById("closeLoginModal").addEventListener("click", () => {
+      adminLoginModal.classList.add("hidden");
+    });
+
+    function attemptLogin() {
+      if (adminPassInput.value.trim() === ADMIN_PASS) {
+        isAdminLoggedIn = true;
+        adminLoginModal.classList.add("hidden");
+        showAdminPanel();
+      } else {
+        loginErrorMsg.classList.remove("hidden");
+        adminPassInput.select();
+      }
+    }
+    document.getElementById("submitLoginBtn").addEventListener("click", attemptLogin);
+    adminPassInput.addEventListener("keydown", e => { if (e.key === "Enter") attemptLogin(); });
+
+    document.getElementById("adminBackBtn").addEventListener("click", () => {
+      adminScreen.classList.add("hidden");
+      document.getElementById("setupScreen").classList.remove("hidden");
+      updateModelCountsOnHome();
+      refreshBestBadges();
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+      isAdminLoggedIn = false;
+      adminScreen.classList.add("hidden");
+      document.getElementById("setupScreen").classList.remove("hidden");
+      updateModelCountsOnHome();
+      refreshBestBadges();
+    });
+
+    // Admin tabs
+    document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("adminTabStats").classList.toggle("hidden", tab !== "stats");
+        document.getElementById("adminTabQuestions").classList.toggle("hidden", tab !== "questions");
+        if (tab === "stats") renderAdminStats();
+        else renderQuestionManager();
+      });
+    });
+
+    // Stats & Examinees rendering
+    function getFilteredExaminees() {
+      const search = document.getElementById("filterExamineeSearch").value.trim().toLowerCase();
+      const g = document.getElementById("filterExamineeGrade").value;
+      const s = document.getElementById("filterExamineeSubject").value;
+      return getExaminees().filter(item => {
+        if (g !== "all" && item.gradeKey !== g) return false;
+        if (s !== "all" && item.subjectKey !== s) return false;
+        if (search && !(item.name || "").toLowerCase().includes(search)) return false;
+        return true;
+      });
+    }
+
+    function renderAdminStats() {
+      const visits = getVisitStats();
+      const allEx = getExaminees();
+      const todayKey = getTodayKey();
+      const todayEx = allEx.filter(x => x.dateKey === todayKey).length;
+      const avg = allEx.length ? Math.round(allEx.reduce((acc, x) => acc + (x.pct || 0), 0) / allEx.length) : 0;
+
+      document.getElementById("kpiTodayVisits").textContent = visits.today;
+      document.getElementById("kpiTotalVisits").textContent = visits.total;
+      document.getElementById("kpiTodayExaminees").textContent = todayEx;
+      document.getElementById("kpiTotalExaminees").textContent = allEx.length;
+      document.getElementById("kpiAvgScore").textContent = `${avg}%`;
+
+      const filtered = getFilteredExaminees();
+      const tbody = document.getElementById("examineesTableBody");
+      tbody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:20px; color:var(--muted);">لا توجد سجلات مختبرين مطابقة حتى الآن.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td><strong>${item.name}</strong></td>
+          <td>${item.grade}</td>
+          <td>${item.subject}</td>
+          <td>${item.model}</td>
+          <td>${item.scoreText}</td>
+          <td><strong>${item.pct}%</strong></td>
+          <td>${item.mastery}</td>
+          <td style="direction:ltr; text-align:center;">${item.time}</td>
+          <td style="direction:ltr; text-align:center;">${item.dateTime}</td>
+          <td><button type="button" class="btn-danger" data-del-id="${item.id}" style="padding:4px 9px; font-size:12px;">حذف</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("[data-del-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.delId;
+          saveExaminees(getExaminees().filter(x => String(x.id) !== String(id)));
+          renderAdminStats();
+        });
+      });
+    }
+
+    ["filterExamineeSearch", "filterExamineeGrade", "filterExamineeSubject"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderAdminStats);
+      document.getElementById(id).addEventListener("change", renderAdminStats);
+    });
+
+    document.getElementById("clearExamineesBtn").addEventListener("click", () => {
+      if (confirm("هل أنت متأكد من مسح جميع سجلات المختبرين؟ لا يمكن التراجع عن هذه الخطوة.")) {
+        saveExaminees([]);
+        renderAdminStats();
+      }
+    });
+
+    // Export Examinees to DOCX / XLSX
+    document.getElementById("exportExamineesDocx").addEventListener("click", () => {
+      const list = getFilteredExaminees();
+      if (!list.length) return alert("لا توجد بيانات مختبرين لتصديرها.");
+      const visits = getVisitStats();
+      const headers = ["#", "اسم الطالب", "الصف", "المادة", "النموذج", "الدرجة", "النسبة", "مستوى الإتقان", "الزمن", "التاريخ والوقت"];
+      const rows = list.map((x, i) => [i + 1, x.name, x.grade, x.subject, x.model, x.scoreText, `${x.pct}%`, x.mastery, x.time, x.dateTime]);
+      exportTableToDocx(
+        "سجل المختبرين وإحصائية محاكي الاختبارات المركزية",
+        `تاريخ التصدير: ${getTodayKey()} | زوار اليوم: ${visits.today} | إجمالي الزوار: ${visits.total} | عدد السجلات: ${list.length}`,
+        headers,
+        rows,
+        `سجل_المختبرين_${getTodayKey()}.docx`
+      );
+    });
+
+    document.getElementById("exportExamineesXlsx").addEventListener("click", () => {
+      const list = getFilteredExaminees();
+      if (!list.length) return alert("لا توجد بيانات مختبرين لتصديرها.");
+      const headers = ["#", "اسم الطالب", "الصف", "المادة", "النموذج", "الدرجة", "النسبة", "مستوى الإتقان", "الزمن", "التاريخ والوقت"];
+      const rows = list.map((x, i) => [i + 1, x.name, x.grade, x.subject, x.model, x.scoreText, `${x.pct}%`, x.mastery, x.time, x.dateTime]);
+      exportTableToXlsx("سجل المختبرين", headers, rows, `سجل_المختبرين_${getTodayKey()}.xlsx`);
+    });
+
+    // Question Manager rendering & CRUD
+    function renderQuestionManager() {
+      const g = document.getElementById("qmGrade").value;
+      const s = document.getElementById("qmSubject").value;
+      const m = document.getElementById("qmModel").value;
+      const list = (QUESTIONS_DB[g] && QUESTIONS_DB[g][s] && QUESTIONS_DB[g][s][m]) || [];
+      const isEn = s === "en";
+      const letters = isEn ? LETTERS_EN : LETTERS_AR;
+
+      document.getElementById("qmCountBanner").textContent =
+        `عدد الأسئلة الحالية في ${GRADE_LABELS[g]} — ${SUBJECT_LABELS[s]} — ${MODEL_LABELS[m]}: ${list.length} سؤالاً`;
+
+      const container = document.getElementById("qmList");
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--muted); padding:18px;">لا توجد أسئلة في هذا النموذج. اضغط "إضافة سؤال جديد".</p>`;
+        return;
+      }
+
+      list.forEach((q, idx) => {
+        const div = document.createElement("div");
+        div.className = "q-admin-item";
+        div.innerHTML = `
+          <div class="q-admin-head">
+            <div>
+              <span class="skill-tag" style="margin-bottom:4px;">${q.skill || "مهارة عامة"}</span>
+              <div style="font-weight:800; font-size:15.5px; ${isEn ? 'direction:ltr; text-align:left;' : ''}">${idx + 1}. ${q.q}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button type="button" class="btn-secondary" data-edit-q="${idx}" style="padding:6px 12px; font-size:13px;">✏️ تعديل</button>
+              <button type="button" class="btn-danger" data-del-q="${idx}" style="padding:6px 12px; font-size:13px;">🗑️ حذف</button>
+            </div>
+          </div>
+          <div class="q-admin-opts">
+            ${q.opts.map((o, oi) => `<div class="q-opt-chip ${oi === q.ans ? 'is-ans' : ''}"><strong>${letters[oi]}:</strong> ${o} ${oi === q.ans ? '✔' : ''}</div>`).join("")}
+          </div>
+          <div style="font-size:13px; color:var(--muted);">💡 التعليل: ${q.exp || "—"}</div>
+        `;
+        container.appendChild(div);
+      });
+
+      container.querySelectorAll("[data-edit-q]").forEach(btn => {
+        btn.addEventListener("click", () => openQuestionModal(Number(btn.dataset.editQ)));
+      });
+      container.querySelectorAll("[data-del-q]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.delQ);
+          if (confirm(`هل تريد حذف السؤال رقم ${idx + 1}؟`)) {
+            list.splice(idx, 1);
+            saveQuestionsDB();
+            renderQuestionManager();
+          }
+        });
+      });
+    }
+
+    ["qmGrade", "qmSubject", "qmModel"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderQuestionManager);
+    });
+
+    const qEditModal = document.getElementById("qEditModal");
+    function openQuestionModal(idx) {
+      editingQIndex = idx;
+      const g = document.getElementById("qmGrade").value;
+      const s = document.getElementById("qmSubject").value;
+      const m = document.getElementById("qmModel").value;
+      const list = QUESTIONS_DB[g][s][m];
+
+      if (idx === -1) {
+        document.getElementById("qEditModalTitle").textContent = "➕ إضافة سؤال جديد";
+        document.getElementById("qeSkill").value = "";
+        document.getElementById("qeText").value = "";
+        document.getElementById("qeOpt0").value = "";
+        document.getElementById("qeOpt1").value = "";
+        document.getElementById("qeOpt2").value = "";
+        document.getElementById("qeOpt3").value = "";
+        document.getElementById("qeAns").value = "0";
+        document.getElementById("qeExp").value = "";
+      } else {
+        const q = list[idx];
+        document.getElementById("qEditModalTitle").textContent = `✏️ تعديل السؤال رقم ${idx + 1}`;
+        document.getElementById("qeSkill").value = q.skill || "";
+        document.getElementById("qeText").value = q.q || "";
+        document.getElementById("qeOpt0").value = q.opts[0] || "";
+        document.getElementById("qeOpt1").value = q.opts[1] || "";
+        document.getElementById("qeOpt2").value = q.opts[2] || "";
+        document.getElementById("qeOpt3").value = q.opts[3] || "";
+        document.getElementById("qeAns").value = String(q.ans || 0);
+        document.getElementById("qeExp").value = q.exp || "";
+      }
+      qEditModal.classList.remove("hidden");
+    }
+
+    document.getElementById("addQuestionBtn").addEventListener("click", () => openQuestionModal(-1));
+    document.getElementById("closeQEditModal").addEventListener("click", () => qEditModal.classList.add("hidden"));
+    document.getElementById("cancelQEditBtn").addEventListener("click", () => qEditModal.classList.add("hidden"));
+
+    document.getElementById("saveQEditBtn").addEventListener("click", () => {
+      const qText = document.getElementById("qeText").value.trim();
+      const opts = [
+        document.getElementById("qeOpt0").value.trim(),
+        document.getElementById("qeOpt1").value.trim(),
+        document.getElementById("qeOpt2").value.trim(),
+        document.getElementById("qeOpt3").value.trim()
+      ];
+      if (!qText || opts.some(o => !o)) {
+        return alert("يرجى تعبئة نص السؤال وجميع الخيارات الأربعة.");
+      }
+      const newObj = {
+        q: qText,
+        opts,
+        ans: Number(document.getElementById("qeAns").value),
+        exp: document.getElementById("qeExp").value.trim() || "—",
+        skill: document.getElementById("qeSkill").value.trim() || "مهارة منهجية"
+      };
+      const g = document.getElementById("qmGrade").value;
+      const s = document.getElementById("qmSubject").value;
+      const m = document.getElementById("qmModel").value;
+      if (editingQIndex === -1) QUESTIONS_DB[g][s][m].push(newObj);
+      else QUESTIONS_DB[g][s][m][editingQIndex] = newObj;
+
+      saveQuestionsDB();
+      qEditModal.classList.add("hidden");
+      renderQuestionManager();
+    });
+
+    document.getElementById("resetQuestionsBtn").addEventListener("click", () => {
+      if (confirm("هل تريد استعادة جميع الأسئلة إلى النسخة الافتراضية (360 سؤالاً)؟ سيتم حذف التعديلات المخصصة.")) {
+        localStorage.removeItem(KEY_CUSTOM_DB);
+        Object.keys(QUESTIONS_DB).forEach(k => delete QUESTIONS_DB[k]);
+        Object.assign(QUESTIONS_DB, JSON.parse(JSON.stringify(DEFAULT_QUESTIONS_DB)));
+        updateModelCountsOnHome();
+        renderQuestionManager();
+      }
+    });
+
+    // Export Questions to DOCX / XLSX
+    document.getElementById("exportQuestionsDocx").addEventListener("click", () => {
+      const g = document.getElementById("qmGrade").value;
+      const s = document.getElementById("qmSubject").value;
+      const m = document.getElementById("qmModel").value;
+      const list = QUESTIONS_DB[g][s][m] || [];
+      if (!list.length) return alert("لا توجد أسئلة لتصديرها.");
+      const headers = ["#", "ناتج التعلم", "السؤال", "الخيار 1", "الخيار 2", "الخيار 3", "الخيار 4", "الإجابة الصحيحة", "التوضيح"];
+      const rows = list.map((q, i) => [i + 1, q.skill, q.q, q.opts[0], q.opts[1], q.opts[2], q.opts[3], q.opts[q.ans], q.exp]);
+      exportTableToDocx(
+        `بنك أسئلة ${SUBJECT_LABELS[s]} — ${GRADE_LABELS[g]}`,
+        `${MODEL_LABELS[m]} | عدد الأسئلة: ${list.length}`,
+        headers,
+        rows,
+        `اسئلة_${g}_${s}_${m}.docx`
+      );
+    });
+
+    document.getElementById("exportQuestionsXlsx").addEventListener("click", () => {
+      const g = document.getElementById("qmGrade").value;
+      const s = document.getElementById("qmSubject").value;
+      const m = document.getElementById("qmModel").value;
+      const list = QUESTIONS_DB[g][s][m] || [];
+      if (!list.length) return alert("لا توجد أسئلة لتصديرها.");
+      const headers = ["#", "ناتج التعلم", "السؤال", "الخيار 1", "الخيار 2", "الخيار 3", "الخيار 4", "الإجابة الصحيحة", "التوضيح"];
+      const rows = list.map((q, i) => [i + 1, q.skill, q.q, q.opts[0], q.opts[1], q.opts[2], q.opts[3], q.opts[q.ans], q.exp]);
+      exportTableToXlsx("بنك الأسئلة", headers, rows, `اسئلة_${g}_${s}_${m}.xlsx`);
+    });
+
   </script>
 </body>
 </html>
